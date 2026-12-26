@@ -46,6 +46,7 @@ export const docsSidebar: DefaultTheme.SidebarItem[] = [
           { text: 'Licenses', link: '/docs/about/licenses' },
         ],
       },
+      { text: 'Contributing', link: '/docs/about/contributing' },
       {
         text: 'Blog',
         link: '/blog/',

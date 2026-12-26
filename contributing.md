@@ -2,110 +2,57 @@
 
 # Contributing to the Calagopus Website & Docs
 
-This repo is the Calagopus website and docs, built with [VitePress](https://vitepress.dev) `v2.0.0-alpha.21`. If something breaks after an update, check its [changelog](https://github.com/vuejs/vitepress/blob/main/CHANGELOG.md).
+This repo holds the Calagopus website and docs, built with [VitePress](https://vitepress.dev) 2.
 
-Don't stress about following every rule perfectly. Keep changes readable and easy to review, and explain anything non-obvious.
+Small fixes like a typo, a broken link or a missing detail can go straight to a PR. Before you restructure a whole section, open an issue or ask on [Discord](https://discord.gg/uSM8tvTxBV).
 
-## Before You Start
+> [!WARNING]
+> **Found a security vulnerability? Please report it privately.**
+>
+> Email [security@calagopus.com](mailto:security@calagopus.com) instead of opening a public issue or PR. This goes for the website and for Calagopus itself.
+>
+> Our PGP key and other ways to report are on the [security page](https://calagopus.com/docs/about/security#reporting-a-vulnerability).
 
-| Your change                                                                            | What to do                                                             |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Small fix: typo, broken link, missing detail                                           | Just open a PR                                                         |
-| Larger: restructuring the sidebar, splitting or merging pages, a new top-level section | A PR is fine if you'd rather show it than describe it                  |
-| Big: reorganizing a whole section like Features, or how the docs are structured        | Open an issue or ask in [Discord](https://discord.gg/uSM8tvTxBV) first |
+## Setup
 
-Not sure a restructure is clean enough? Ask before you sink time into it.
-
-## Getting Started
+You need Node.js 24 and pnpm 11, or newer.
 
 ```bash
 git clone https://github.com/calagopus/website.git
 cd website
-pnpm i
+pnpm install
 pnpm docs:dev
 ```
 
+Pages are in `web/`, and the site's config, components and theme are in `.vitepress/`.
+
 ## AI / LLM Usage
 
-Using AI to draft or edit a page is fine here, unlike in the [panel repo](https://github.com/calagopus/panel/blob/main/CONTRIBUTING.md#ai--llm-usage), as long as you read and rewrite it before opening the PR. You're responsible for what you submit and should be able to explain it.
+You can use AI for the docs, unlike in the [panel repo](https://github.com/calagopus/panel/blob/main/CONTRIBUTING.md#ai--llm-usage). Check that what it wrote is true and put it in your own words before you open a PR. We'll send back pages that still read like AI, and you should be able to explain what you changed.
 
-- No em dashes. Use a period, comma, or "and" instead.
-- No filler, no restating the obvious, no "in conclusion" or "it's worth noting that."
-- No padded lists where three real points become ten bullets.
-- Say it once, plainly.
+## Writing
 
-If a reviewer can tell a page was AI-generated, it needs another pass.
+- Keep it short and write like the pages around it.
+- Don't change commands, config values or code blocks while you're only fixing wording.
+- Use example data in screenshots, like `user@example.com`, never real accounts, tokens or addresses.
+- Put long configs in `web/snippets/` and import them: `<<< @/snippets/reverse-proxies/panel/nginx.conf{nginx}`
 
-## Making Changes
+### Commands
 
-- Keep PRs focused on one thing.
-- Match the existing tone: direct, practical, no fluff.
-- Don't change commands, config values, or code blocks during a wording or formatting pass.
-- Put long code blocks, like full proxy configs, in `web/snippets/` and use a [snippet import](https://vitepress.dev/guide/markdown#import-code-snippets): `<<< @/snippets/reverse-proxies/panel/nginx.conf{nginx}`
-
-### Writing Commands
-
-- **One block:** commands that always run together go in one block. Split only where the reader has to edit a file, check something, or choose.
-- **No prompts:** a prompt swallows the rest of a pasted block, so use `-y` and `--no-pager` mid-block.
-- **`sudo`:** use it on everything that needs root, including every `docker` command. The exceptions are Alpine blocks and rootless guides.
-- **Binary installs:** use the full path, like `sudo /usr/local/bin/wings`. Some distributions leave `/usr/local/bin` off the path `sudo` uses.
-- **Panel CLI:** it reads `.env` from the current directory, so binary and package installs need `cd /etc/calagopus` first.
-
-### Sidebar
-
-The sidebar lives in `.vitepress/data/sidebar.ts`.
-
-- Only create a group for multiple related pages, never for one.
-- Follow an existing structure for larger topics, like `Migrations`.
-- Keep names short and parallel: `Database Hosts`, not `Setting up Database Hosts`.
-- Check whether a page fits an existing section before adding a top-level one.
-- A `link:` to a folder's `index.md` ends with a `/`, like `/docs/panel/installation/`. Otherwise the page isn't highlighted and its previous and next links are wrong.
-
-### Naming Pages
-
-Name a file after its sidebar entry, not its H1, so `link:` paths stay predictable.
-
-| Filename                            | Sidebar entry                | H1                                       |
-| ----------------------------------- | ---------------------------- | ---------------------------------------- |
-| `additional/ssl-certificates.md`    | `SSL Certificates`           | Generating SSL Certificates              |
-| `panel/next-steps/reverse-proxy.md` | `Setting up a Reverse Proxy` | Putting the Panel Behind a Reverse Proxy |
-
-Moved or renamed a page? Update every link to it and add the old URL to `.vitepress/lib/redirects.ts`. Renamed a section? Add the old anchor to `.vitepress/data/moved-anchors.ts`. `pnpm docs:build` catches links to missing pages, but not broken `#anchors`. After a build, `pnpm run check-redirects` checks that every page on the live site is still a page or a redirect.
-
-### Frontmatter
-
-| Key             | When to set it                                                                                       |
-| --------------- | ---------------------------------------------------------------------------------------------------- |
-| `description`   | Always. Plain words, ideally under 170 characters. Use double quotes if it contains `: `.            |
-| `title`         | When the H1 isn't enough for a browser tab, like `Admin Settings` for a page whose H1 is `Settings`. |
-| `prev` / `next` | Only as `false`, as below. `true` does nothing.                                                      |
-
-Each top-level sidebar group, like `Panel` or `Compare`, keeps its previous and next links to itself:
-
-| Page                             | Frontmatter   |
-| -------------------------------- | ------------- |
-| First in a group                 | `prev: false` |
-| Last in a group                  | `next: false` |
-| Not in the sidebar, like `/docs` | Both          |
-| Everything else                  | Neither       |
-
-`pnpm run check-frontmatter` lists anything wrong, and CI runs it too.
+- Put commands that run together in one block. Split it where the reader has to edit, check or choose something.
+- Use `-y` and `--no-pager`, because a prompt swallows the rest of a pasted block.
+- Use `sudo` for everything that needs root, including `docker`. Alpine blocks and rootless guides are the exceptions.
+- Call binary installs by their full path, like `sudo /usr/local/bin/wings`. Some distributions leave `/usr/local/bin` out of the path `sudo` uses.
+- The panel CLI reads `.env` from the current directory, so binary and package installs need `cd /etc/calagopus` first.
 
 ### Tabs and Dropdowns
 
-| Use      | For                                              | Syntax                                   |
-| -------- | ------------------------------------------------ | ---------------------------------------- |
-| Tabs     | The reader picks one option and ignores the rest | `::::tabs`, then `=== Docker`            |
-| Dropdown | Something most readers can skip                  | `::: details Docker isn't installed yet` |
+Use tabs when the reader picks one option, like Docker or a binary install. Use a dropdown for things most people can skip, so never for required steps or warnings.
 
-- If most of a page splits the same way, use one set of tabs at the top holding the whole guide.
-- Add a key like `::::tabs key:pkg` to remember the choice across pages that share the same labels.
-- Don't put required steps or warnings in a dropdown.
-- Troubleshooting sections use one dropdown per problem, titled with the symptom and ending in `{open}` so it starts expanded: ``::: details `address already in use` on port `8080` {open}``.
-- Two or more dropdowns under one heading, outside tabs, get an **Expand all** / **Collapse all** button automatically.
-- Links can point at a dropdown or at a heading inside a tab, and the page opens it. A dropdown's anchor is its title, slugified like a heading.
+- `::::tabs key:pkg` remembers the choice across pages that use the same key and labels.
+- In troubleshooting sections, each problem gets a dropdown titled with its symptom: ``::: details `address already in use` on port `8080` {open}``
 
-When nesting, the outer container needs more colons, or the inner closing marker closes both. Tabs inside tabs also need longer tab markers, `====` instead of `===`:
+When you nest them, the outer block needs more colons than the inner one:
 
 ```md
 :::::tabs
@@ -120,65 +67,57 @@ Something to watch out for.
 :::::
 ```
 
-### Where Things Go
+### Cards
 
-- **`next-steps/`:** setup guides for one component, like SSL or a reverse proxy, with `Docker` and `Standalone` tabs where both apply.
-- **`additional/`:** anything shared between components, like `additional/ssl-certificates.md`.
-- **`compare/`:** see below.
+Overview pages link to their subpages with `LinkCards`. Copy the `<script setup>` block from a page like `web/docs/wings/index.md`, keep each field on its own line, and use full paths like `/docs/wings/overview`. Pick `:columns` so the last row is full.
 
-Comparison pages follow the same order: summary, which to choose, performance or architecture, features, where each side is stronger, migrating. Say where the other project is the better choice.
+## Pages
 
-- Use `<Yes />` and `<No />` in feature tables, not emoji.
-- End the page with `<CompareFaq />`. The answers live in `.vitepress/data/compare-faqs.ts`.
-- Give new pages the same `pageClass` as the existing ones.
+Setup guides for one component go in its `next-steps/` folder. Anything shared between components goes in `additional/`.
+
+Add new pages to `.vitepress/data/sidebar.ts`. Name the file after its sidebar entry, and end links to a folder's `index.md` with a `/`.
+
+If you move or rename a page, update the links to it and add the old URL to `.vitepress/lib/redirects.ts`. If you rename a heading, add the old anchor to `.vitepress/data/moved-anchors.ts`. The build fails on links to missing pages, but not on broken `#anchors`.
+
+### Frontmatter
+
+- **`description`**: required, ideally under 170 characters. Put it in quotes if it contains a colon.
+- **`title`**: only if the H1 isn't clear enough in a browser tab, like `Admin Settings` for a page titled `Settings`.
+- **`prev: false`** and **`next: false`**: `prev` on the first page of a top-level sidebar group, `next` on the last one, and both on pages that aren't in the sidebar.
+
+`pnpm run check-frontmatter` tells you what's missing.
 
 ### Generated Pages
 
-| Page                                           | Edit this instead                                                                           |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `wings/configuration.md`                       | `.vitepress/data/config/wings.ts`                                                           |
-| `db-agent/configuration.md`                    | `.vitepress/data/config/db-agent.ts`                                                        |
-| `releases/panel.md`, `wings.md`, `db-agent.md` | Changelogs come from GitHub releases. Extra notes go in `.vitepress/data/release-notes.ts`. |
+These are filled in by the build, so edit the source instead:
 
-Config options show **Optional** unless you set `required: true`, or a string like `required: 'SSL'` for "Required for SSL". Almost every option has a default, so only tag one if the source shows the software can't work without it.
+| What                        | Edit this                                                                              |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `wings/configuration.md`    | `.vitepress/data/config/wings.ts`                                                      |
+| `db-agent/configuration.md` | `.vitepress/data/config/db-agent.ts`                                                   |
+| Changelogs in `releases/`   | The GitHub release. Extra notes for the docs go in `.vitepress/data/release-notes.ts`. |
 
-### Plugins & Dependencies
+Config options show **Optional** unless you set `required`. Only do that if the software can't run without the option. `pnpm run check-config-docs wings <path to config.yml>` compares the docs with a real config file.
 
-Adding a dependency? Say what it does and why in your PR description, or it'll probably get sent back.
+### Comparisons
 
-| Plugin                                                | Purpose                                                                                                         | Docs                                                               |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `vite-imagetools`                                     | Converts imported PNG and JPEG images to WebP, capped at 1600px wide                                            | [Repo](https://github.com/JonasKruckenberg/imagetools)             |
-| `vite-plugin-image-optimizer`                         | Compresses PNG, JPEG and SVG images at build time, skipping WebP                                                | [npm](https://www.npmjs.com/package/vite-plugin-image-optimizer)   |
-| `vitepress-plugin-mermaid`                            | Mermaid diagrams                                                                                                | [Docs](https://emersonbottero.github.io/vitepress-plugin-mermaid/) |
-| `vitepress-plugin-tabs`                               | The `::::tabs` syntax                                                                                           | [Docs](https://vitepress-plugins.sapphi.red/tabs/)                 |
-| `aiDocPlugin` (`./plugins/ai-doc.ts`)                 | Internal and intentionally undocumented, ignore it                                                              | n/a                                                                |
-| `detailsTogglePlugin` (`./plugins/details-toggle.ts`) | The **Expand all** / **Collapse all** buttons. `theme/details-toggle.ts` makes them work and animates dropdowns | n/a                                                                |
+Pages in `compare/` follow the order of the existing ones. Use `<Yes />` and `<No />` in tables, end the page with `<CompareFaq />`, and put its questions in `.vitepress/data/compare-faqs.ts`. Say where the other project is the better choice.
 
-The click-to-zoom image viewer isn't a plugin. It's `.vitepress/components/ImageViewer.vue`.
+## Opening a PR
 
-## Before Opening a PR
-
-Run the same checks CI runs:
+CI runs these checks, so run them first:
 
 ```bash
 pnpm run lint
 pnpm run fmt:check
 pnpm run typecheck
 pnpm run check-frontmatter
-pnpm docs:build
+pnpm run docs:build
 pnpm run check-worker-routes
 pnpm run check-redirects
 pnpm exec wrangler deploy --dry-run
 ```
 
-Then check the dev server for console errors and broken links. `pnpm run fmt` and `pnpm run lint:fix` fix most of what the first two report.
+`pnpm run fmt` and `pnpm run lint:fix` fix most of what the first two report.
 
-**`fmt:check` flags dozens of unrelated files?** That's CRLF line endings from a Windows checkout. If you cloned before `.gitattributes` existed, run `git add --renormalize .` once, plus `git config core.autocrlf false` if you set it globally.
-
-## Commits and PRs
-
-- Write titles like a person, not `fix` or `update docs`. Say what changed.
-- In the description, explain why and call out anything non-obvious, like a new dependency, a renamed page, or a restructure.
-
-Expect requested changes on larger PRs, especially restructures. Have the Contributor role? Ask questions in `#general-contributor` on [Discord](https://discord.gg/uSM8tvTxBV).
+Keep each PR to one topic, with a title that says what changed. Use the description for the why, and mention it if you added a dependency or moved a page.
