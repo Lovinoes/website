@@ -1,7 +1,7 @@
 // Animates `::: details` blocks and the expand/collapse all buttons.
 
 const DURATION = 200;
-const BLOCKS = '.vp-doc details.custom-block, details.m-collapsible';
+const BLOCKS = '.vp-doc details.custom-block';
 const animations = new WeakMap<HTMLDetailsElement, Animation>();
 
 const isOpen = (details: HTMLDetailsElement) => details.open && !details.classList.contains('details-closing');

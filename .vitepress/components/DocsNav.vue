@@ -2,7 +2,7 @@
 import { faCode, faLink, faRocket } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { useData } from 'vitepress';
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 
 const { page } = useData();
 const sections = [
@@ -18,6 +18,17 @@ const sections = [
   { title: 'About', href: '/docs/about/what-is-calagopus', icon: null, match: /^docs\/(about|releases)\// },
 ];
 const active = computed(() => sections.find((section) => section.match?.test(page.value.relativePath)) ?? sections[0]);
+
+// Close sidebar groups left open in other sections.
+watch(
+  [active, () => page.value.relativePath],
+  ([section, path], [previous]) => {
+    if (section === previous && path !== 'docs/index.md') return;
+    const open = '.VPSidebarItem.collapsible:not(.collapsed, .has-active) > .item > .caret';
+    for (const caret of document.querySelectorAll<HTMLElement>(open)) caret.click();
+  },
+  { flush: 'post' },
+);
 </script>
 
 <template>

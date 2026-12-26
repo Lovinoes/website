@@ -44,6 +44,10 @@ html:not(.dark) .home-footer img {
   justify-content: flex-start;
 }
 
+.VPNavBarMenu .VPFlyout > .menu {
+  inset-inline: 12px auto;
+}
+
 .VPNavBar .content-body > .appearance::before,
 .VPNavBar .content-body > .social-links::before {
   display: none;

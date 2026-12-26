@@ -75,11 +75,11 @@ function selectEditorFeature(index: number) {
 <template>
   <main class="landing" data-image-gallery>
     <section class="intro">
-      <h1>Calagopus - Open-Source <br />Game Server Panel</h1>
+      <h1>Open-Source <br />Game Server Panel</h1>
       <p>Deploy and manage apps, bots and game servers from one self-hosted dashboard.</p>
       <div class="site-actions">
-        <a href="https://demo.calagopus.com">Live Demo</a>
         <a class="start" href="/docs/panel/installation/"><FontAwesomeIcon :icon="faCircleArrowRight" /> Get Started</a>
+        <a href="https://demo.calagopus.com">Live Demo</a>
       </div>
       <button class="console" type="button" aria-label="Enlarge server console" aria-haspopup="dialog">
         <picture>

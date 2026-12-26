@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, ref } from 'vue';
 import { data as featured, type SponsorSection } from '../data/sponsor-sections.data.mts';
 import Card from './ui/Card.vue';
@@ -55,7 +53,6 @@ const hasAvatar = (section: SponsorSection): boolean =>
             <strong>{{ section.name }}</strong>
             <span v-if="section.description">{{ section.description }}</span>
           </span>
-          <FontAwesomeIcon v-if="section.link" :icon="faChevronRight" class="featured-arrow" aria-hidden="true" />
         </Card>
 
         <Card
@@ -80,7 +77,6 @@ const hasAvatar = (section: SponsorSection): boolean =>
             <strong>{{ section.name }}</strong>
             <span v-if="section.description">{{ section.description }}</span>
           </span>
-          <FontAwesomeIcon v-if="section.link" :icon="faChevronRight" class="featured-arrow" aria-hidden="true" />
         </Card>
       </div>
 
@@ -106,7 +102,6 @@ const hasAvatar = (section: SponsorSection): boolean =>
           <span class="featured-text">
             <strong>{{ section.name }}</strong>
           </span>
-          <FontAwesomeIcon v-if="section.link" :icon="faChevronRight" class="featured-arrow" aria-hidden="true" />
         </Card>
       </div>
     </div>
@@ -180,9 +175,9 @@ const hasAvatar = (section: SponsorSection): boolean =>
 /* Logos arrive at whatever aspect ratio the sponsor uploaded, so the box is the constraint. Every logo gets the
    same padded box so a backing tile only changes the colour behind it, never the layout. */
 .featured-logo {
-  width: 244px;
+  width: auto;
   height: 80px;
-  max-width: 100%;
+  max-width: min(244px, 100%);
   flex: none;
   padding: 8px 12px;
   object-fit: contain;
@@ -202,29 +197,6 @@ const hasAvatar = (section: SponsorSection): boolean =>
   height: 32px;
   flex: none;
   border-radius: 50%;
-}
-
-.featured-arrow {
-  flex: none;
-  margin-inline-start: auto;
-  font-size: 12px;
-  color: var(--vp-c-text-3);
-  transition:
-    color 190ms ease,
-    transform 190ms ease;
-}
-
-.featured-card:hover .featured-arrow,
-.featured-card:focus-visible .featured-arrow {
-  color: var(--mantine-primary-color-filled);
-  transform: translateX(4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .featured-card:hover .featured-arrow,
-  .featured-card:focus-visible .featured-arrow {
-    transform: none;
-  }
 }
 
 .featured-text {
@@ -291,12 +263,6 @@ const hasAvatar = (section: SponsorSection): boolean =>
 
   .featured-card-large .featured-text {
     align-items: center;
-  }
-
-  .featured-card-large .featured-arrow {
-    position: absolute;
-    top: 20px;
-    right: 20px;
   }
 
   .featured-card-small .featured-text {

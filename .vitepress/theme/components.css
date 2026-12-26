@@ -84,10 +84,6 @@ html .VPDocFooter .pager-link.next:hover::before {
   }
 }
 
-html .VPSwitch.VPSwitch:hover {
-  border-color: var(--vp-input-border-color);
-}
-
 .m-collapsible::details-content,
 .vp-doc .custom-block.details::details-content {
   block-size: 0;
@@ -183,7 +179,7 @@ html .VPSwitch.VPSwitch:hover {
 }
 
 .m-collapsible-body {
-  padding: var(--mantine-spacing-sm);
+  padding: 4px var(--mantine-spacing-sm) var(--mantine-spacing-sm);
 }
 
 .vp-doc .custom-block.details > :not(summary) {
@@ -217,7 +213,6 @@ html .VPSwitch.VPSwitch:hover {
   margin-bottom: var(--mantine-spacing-sm);
 }
 
-.m-collapsible > summary,
 .vp-doc .custom-block.details > summary {
   border-bottom: 1px solid transparent;
   box-shadow: inset 0 0 transparent;
@@ -228,24 +223,10 @@ html .VPSwitch.VPSwitch:hover {
     box-shadow 200ms ease;
 }
 
-.m-collapsible[open] > summary,
 .vp-doc .custom-block.details[open] > summary {
   border-bottom-color: var(--mantine-color-default-border);
   background-color: var(--mantine-primary-color-light);
   box-shadow: inset 3px 0 var(--mantine-primary-color-filled);
-}
-
-@media (hover: hover) {
-  .m-collapsible > summary:hover,
-  .vp-doc .custom-block.details > summary:hover {
-    background-color: var(--mantine-color-default-hover);
-    color: var(--mantine-color-text);
-  }
-
-  .m-collapsible[open] > summary:hover,
-  .vp-doc .custom-block.details[open] > summary:hover {
-    background-color: var(--mantine-primary-color-light-hover);
-  }
 }
 
 .vp-doc .custom-block.details[open] > summary + * {
@@ -253,8 +234,6 @@ html .VPSwitch.VPSwitch:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .m-collapsible > summary,
-  .m-collapsible > summary::after,
   .vp-doc .custom-block.details > summary,
   .vp-doc .custom-block.details > summary::after {
     transition: none;
@@ -262,18 +241,15 @@ html .VPSwitch.VPSwitch:hover {
 }
 
 /* Animated by theme/details-toggle.ts. */
-.m-collapsible::details-content,
 .vp-doc .custom-block.details::details-content {
   transition: none;
 }
 
 /* Set by theme/details-toggle.ts while a block closes. */
-.m-collapsible.details-closing,
 .vp-doc .custom-block.details.details-closing {
   background-color: transparent;
 }
 
-.m-collapsible.details-closing > summary,
 .vp-doc .custom-block.details.details-closing > summary {
   border-bottom-color: transparent;
   background-color: transparent;
@@ -281,7 +257,6 @@ html .VPSwitch.VPSwitch:hover {
   color: var(--mantine-color-dimmed);
 }
 
-.m-collapsible.details-closing > summary::after,
 .vp-doc .custom-block.details.details-closing > summary::after {
   transform: rotate(-90deg);
 }
