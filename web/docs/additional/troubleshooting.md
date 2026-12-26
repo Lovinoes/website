@@ -185,6 +185,8 @@ calagopus-panel users create
 calagopus-panel users disable-2fa
 calagopus-panel users verify-email
 ```
+
+Since Panel 1.3.0, `reset-password` also asks whether to sign the user out of all existing sessions. In scripts it always does, unless you pass `--sign-out false`.
 :::
 
 ::: details The panel loads in a private window but not in your normal browser {open}

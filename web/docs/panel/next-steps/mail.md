@@ -58,4 +58,4 @@ Save, then click **Send Test Email**. The dialog already has your address in it.
 
 ![Send Test Email dialog with the Email field filled in](./images/mail/test.webp)
 
-Once it works, you can turn on **Email Two-Factor** and **Require Email Verification** under [**Admin → Settings → Application**](../features/admin/settings.md#application), and change what the emails say under [**Admin → Settings → Mail Templates**](../features/admin/settings.md#mail-templates).
+Once it works, you can turn on **Email Two-Factor** and **Require Email Verification** under [**Admin → Settings → Application**](../features/admin/settings.md#application). Panel 1.3.0 adds **Require Verified Email for Credentials** there, which only asks for a verified address before someone adds things like API keys, SSH keys or two-factor. You can also change what the emails say under [**Admin → Settings → Mail Templates**](../features/admin/settings.md#mail-templates).

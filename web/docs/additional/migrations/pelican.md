@@ -62,6 +62,10 @@ Signing in with an empty password doesn't work on Calagopus. Set a new password 
 The `remote:` URL in the Wings config still points at the Pelican panel. Set it to the Calagopus panel's address and restart Wings.
 :::
 
+::: details Local backups made on Pelican can't be found {open}
+Pelican keeps local backups in a folder per server, which Wings only looks through since version 1.3.0. Update Wings, and check that [`system.backup_directory`](../../wings/configuration.md#system-backup-directory) still points at the folder Pelican used.
+:::
+
 ::: details Config file replacements such as `{{server.environment.SERVER_NAME}}` are written literally, and the Wings log says `unknown server variable: server.environment.SERVER_NAME` {open}
 Calagopus Wings exposes the environment as `server.env`. Wings from 1.1.4 on accepts `server.environment` as an alias. On older versions, edit the egg's config file replacements to use `{{server.env.SERVER_NAME}}`.
 :::

@@ -88,11 +88,11 @@ postgresql://username:password@host:port/database_name
 
 ## DATABASE_WRITE_POOL_SIZE <Badge type="info" text="Optional" />
 
-The maximum number of connections the Panel keeps open to the database it writes to. Defaults to `50`, or `20` when `DATABASE_URL_PRIMARY` is set. Every Panel instance opens its own pool, so PostgreSQL's `max_connections` has to cover all of them.
+The maximum number of connections the Panel keeps open to the database it writes to. Defaults to `50`, or `20` when `DATABASE_URL_PRIMARY` is set. Every Panel instance opens its own pool, so PostgreSQL's `max_connections` has to cover all of them. Added in Panel 1.3.0.
 
 ## DATABASE_READ_POOL_SIZE <Badge type="info" text="Optional" />
 
-The maximum number of connections the Panel keeps open to `DATABASE_URL` for reads. Only used when `DATABASE_URL_PRIMARY` is set.
+The maximum number of connections the Panel keeps open to `DATABASE_URL` for reads. Only used when `DATABASE_URL_PRIMARY` is set. Added in Panel 1.3.0.
 
 Default: `DATABASE_READ_POOL_SIZE=50`
 
@@ -201,7 +201,7 @@ Since Panel 1.2.10, spaces around the entries are ignored, and an entry that isn
 
 ## APP_RATELIMIT_IPV6_PREFIX <Badge type="info" text="Optional" />
 
-The prefix length that groups IPv6 addresses into one client for rate limiting, from `0` to `128`. At the default, all addresses in the same `/64` share a limit, because one machine usually gets a whole `/64` and could otherwise dodge the limit by switching addresses. Set `128` to limit each IPv6 address separately. IPv4 clients are always limited per address.
+The prefix length that groups IPv6 addresses into one client for rate limiting, from `0` to `128`. At the default, all addresses in the same `/64` share a limit, because one machine usually gets a whole `/64` and could otherwise dodge the limit by switching addresses. Set `128` to limit each IPv6 address separately. IPv4 clients are always limited per address. Added in Panel 1.3.0.
 
 Default: `APP_RATELIMIT_IPV6_PREFIX=64`
 

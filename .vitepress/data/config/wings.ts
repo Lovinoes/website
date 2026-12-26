@@ -500,9 +500,22 @@ export const wingsConfigDoc: ConfigDoc = {
           default: false,
         },
         {
-          key: 'system.sftp.key_algorithm',
-          description: 'The cryptographic algorithm used for generating the SSH host key.',
-          default: 'ssh-ed25519',
+          key: 'system.sftp.key_algorithms',
+          description:
+            'The SSH host keys Wings offers, one key per algorithm. Missing keys are generated on start. Valid values are `ssh-mldsa44-ed25519`, `ssh-mldsa87-p384`, `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521` and `ssh-rsa`. Changes need a Wings restart.',
+          default: ['ssh-mldsa44-ed25519', 'ssh-ed25519'],
+          notesAfter: [
+            {
+              type: 'info',
+              body: 'Since Wings 1.3.0, this replaces `system.sftp.key_algorithm`. A config that still sets the old key is migrated on start: `ssh-ed25519` gets the new default, any other algorithm is kept as the only one.',
+            },
+          ],
+        },
+        {
+          key: 'system.sftp.post_quantum_kex',
+          description:
+            'Whether SFTP/SSH connections use a post-quantum key exchange. `preferred` uses one when the client supports it, `required` refuses clients that do not, and `disabled` never offers it. Added in Wings 1.3.0. Changes need a Wings restart.',
+          default: 'preferred',
         },
         {
           key: 'system.sftp.disable_password_auth',
@@ -588,7 +601,7 @@ export const wingsConfigDoc: ConfigDoc = {
     },
     {
       title: 'Crash Detection',
-      body: "An egg can turn crash detection off for its servers or set its own `detect_clean_exit_as_crash`, `timeout` and `clean_exit_codes`, which replace the node's values for those servers.",
+      body: "Since 1.3.0, an egg can turn crash detection off for its servers or set its own `detect_clean_exit_as_crash`, `timeout` and `clean_exit_codes`, which replace the node's values for those servers.",
       options: [
         {
           key: 'system.crash_detection.enabled',
@@ -597,7 +610,8 @@ export const wingsConfigDoc: ConfigDoc = {
         },
         {
           key: 'system.crash_detection.detect_clean_exit_as_crash',
-          description: 'Whether to treat a clean exit (an exit code listed in `clean_exit_codes`) as a server crash.',
+          description:
+            'Whether to treat a clean exit as a server crash. That is exit code `0`, or since Wings 1.3.0 any code in `clean_exit_codes`.',
           default: true,
         },
         {
@@ -609,7 +623,7 @@ export const wingsConfigDoc: ConfigDoc = {
         {
           key: 'system.crash_detection.clean_exit_codes',
           description:
-            'The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code.',
+            'The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code. Added in Wings 1.3.0.',
           default: [0],
         },
       ],
@@ -1271,13 +1285,13 @@ export const wingsConfigDoc: ConfigDoc = {
         {
           key: 'docker.container_no_new_privileges_whitelist',
           description:
-            "UUIDs of servers whose containers start without Docker's `no-new-privileges` option. Every other container gets it, which stops processes inside from gaining privileges through setuid binaries such as `sudo`. Only list servers whose users you trust.",
+            "UUIDs of servers whose containers start without Docker's `no-new-privileges` option. Every other container gets it, which stops processes inside from gaining privileges through setuid binaries such as `sudo`. Only list servers whose users you trust. Added in Wings 1.3.0.",
           default: [],
         },
         {
           key: 'docker.container_namespaces_whitelist',
           description:
-            'UUIDs of servers whose seccomp profile also allows the syscalls for creating namespaces and mounts (`clone`, `unshare`, `setns`, `mount`, `pivot_root` and related calls), which nested containers and sandboxes inside a server need. Has no effect while `container_apply_seccomp` is off.',
+            'UUIDs of servers whose seccomp profile also allows the syscalls for creating namespaces and mounts (`clone`, `unshare`, `setns`, `mount`, `pivot_root` and related calls), which nested containers and sandboxes inside a server need. Has no effect while `container_apply_seccomp` is off. Added in Wings 1.3.0.',
           default: [],
         },
         {
@@ -1501,13 +1515,13 @@ export const wingsConfigDoc: ConfigDoc = {
         },
         {
           key: 'limits.file_patch_size',
-          description: 'The largest file, in MiB, that a single file patch can read or write.',
+          description: 'The largest file, in MiB, that a single file patch can read or write. Added in Wings 1.3.0.',
           default: 64,
         },
         {
           key: 'limits.file_patch_total_size',
           description:
-            'The maximum amount of data, in MiB, that one patch request can read and write across all its files.',
+            'The maximum amount of data, in MiB, that one patch request can read and write across all its files. Added in Wings 1.3.0.',
           default: 256,
         },
       ],

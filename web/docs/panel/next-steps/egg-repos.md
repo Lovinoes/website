@@ -49,7 +49,7 @@ Syncing doesn't install any eggs; it fills the repository's Eggs tab and the [Eg
 
 ## Importing Eggs
 
-The quickest way is the **Available** tab of [**Admin → Egg Library**](../features/admin/egg-library.md#available). It shows the eggs of all your repositories as cards. Search for the egg, click **Install**, confirm the nest (the repository's default nest is preselected), and click **Install** again. **README** shows the egg's documentation first if you want it.
+The quickest way is the **Available** tab of [**Admin → Egg Library**](../features/admin/egg-library.md#available). It shows the eggs of all your repositories as cards. Search for the egg, click **Install**, confirm the nest (the repository's default nest is preselected), and click **Install** again. To read the egg's documentation first, click its card (the book icon before Panel 1.3.0).
 
 You can also install eggs while creating a server (**Can't find it? Install one from a repository** under the egg dropdown) or from a nest's **Import** > **from Repository** menu.
 
@@ -63,7 +63,7 @@ Tick the eggs you want, searching by name if needed, then click **Install**.
 
 ![Egg repository Eggs tab with five eggs ticked and the Install button highlighted](./images/egg-repos/drag.webp)
 
-A popup will ask which nest to import into, preselecting the repository's default nest if it has one. A nest is a category for eggs, such as Minecraft. If you don't have one yet, click **Can't find one? Create a new nest** in the popup, or [create a nest](../features/admin/nests.md#creating-and-editing-a-nest) under **Admin → Nests**. Select the nest and click **Install**. Eggs whose name already exists in that nest are skipped. This imports the template; it does not create or start a game server.
+A popup will ask which nest to import into, preselecting the repository's default nest if it has one. A nest is a category for eggs, such as Minecraft. If you don't have one yet, click **Can't find one? Create a new nest** in the popup, or [create a nest](../features/admin/nests.md#creating-and-editing-a-nest) under **Admin → Nests**. Select the nest and click **Install**. Eggs whose name already exists in that nest are skipped. Since Panel 1.3.0 you can rename eggs in this popup before installing them. This imports the template; it does not create or start a game server.
 
 ![Install 5 Eggs dialog with the Nest dropdown set to Games and a link to create a new nest](./images/egg-repos/install.webp)
 

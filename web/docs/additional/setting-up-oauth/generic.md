@@ -147,7 +147,7 @@ Example: `$.email`
 
 ### Email Verified Path <Badge type="info" text="Optional" />
 
-The Path to the claim that says whether the provider has verified the user's email (https://serdejsonpath.live). New accounts whose claim is `true` start out verified. Any other new account gets a placeholder email, and the user confirms the real address from a link the Panel emails after their first sign-in. Leave it empty if your provider doesn't return such a claim.
+The Path to the claim that says whether the provider has verified the user's email (https://serdejsonpath.live). New accounts whose claim is `true` start out verified. Any other new account gets a placeholder email, and the user confirms the real address from a link the Panel emails after their first sign-in. Leave it empty if your provider doesn't return such a claim. Added in Panel 1.3.0.
 
 Example: `$.email_verified`
 
@@ -197,7 +197,7 @@ Enable this if you don't want people registering accounts via your OIDC provider
 
 ### Require Verified Email for Registration
 
-Only creates new accounts when the Email Verified Path claim is `true`. Does nothing while Email Verified Path is empty.
+Only creates new accounts when the Email Verified Path claim is `true`. Does nothing while Email Verified Path is empty. Added in Panel 1.3.0.
 
 ### Bypass 2FA on Login
 

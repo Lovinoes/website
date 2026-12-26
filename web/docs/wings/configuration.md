@@ -494,11 +494,27 @@ Whether the SFTP server should operate in read-only mode. If enabled, users can 
 
 Default: `false`
 
-### system.sftp.key_algorithm <Badge type="info" text="Optional" />
+### system.sftp.key_algorithms <Badge type="info" text="Optional" />
 
-The cryptographic algorithm used for generating the SSH host key.
+The SSH host keys Wings offers, one key per algorithm. Missing keys are generated on start. Valid values are `ssh-mldsa44-ed25519`, `ssh-mldsa87-p384`, `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521` and `ssh-rsa`. Changes need a Wings restart.
 
-Default: `ssh-ed25519`
+Default:
+
+```yaml
+key_algorithms:
+  - ssh-mldsa44-ed25519
+  - ssh-ed25519
+```
+
+::: info
+Since Wings 1.3.0, this replaces `system.sftp.key_algorithm`. A config that still sets the old key is migrated on start: `ssh-ed25519` gets the new default, any other algorithm is kept as the only one.
+:::
+
+### system.sftp.post_quantum_kex <Badge type="info" text="Optional" />
+
+Whether SFTP/SSH connections use a post-quantum key exchange. `preferred` uses one when the client supports it, `required` refuses clients that do not, and `disabled` never offers it. Added in Wings 1.3.0. Changes need a Wings restart.
+
+Default: `preferred`
 
 ### system.sftp.disable_password_auth <Badge type="info" text="Optional" />
 
@@ -586,7 +602,7 @@ Default: `false`
 
 ## Crash Detection
 
-An egg can turn crash detection off for its servers or set its own `detect_clean_exit_as_crash`, `timeout` and `clean_exit_codes`, which replace the node's values for those servers.
+Since 1.3.0, an egg can turn crash detection off for its servers or set its own `detect_clean_exit_as_crash`, `timeout` and `clean_exit_codes`, which replace the node's values for those servers.
 
 ### system.crash_detection.enabled <Badge type="info" text="Optional" />
 
@@ -596,7 +612,7 @@ Default: `true`
 
 ### system.crash_detection.detect_clean_exit_as_crash <Badge type="info" text="Optional" />
 
-Whether to treat a clean exit (an exit code listed in `clean_exit_codes`) as a server crash.
+Whether to treat a clean exit as a server crash. That is exit code `0`, or since Wings 1.3.0 any code in `clean_exit_codes`.
 
 Default: `true`
 
@@ -608,7 +624,7 @@ Default: `60`
 
 ### system.crash_detection.clean_exit_codes <Badge type="info" text="Optional" />
 
-The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code.
+The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code. Added in Wings 1.3.0.
 
 Default:
 
@@ -1294,13 +1310,13 @@ Default: `true`
 
 ### docker.container_no_new_privileges_whitelist <Badge type="info" text="Optional" />
 
-UUIDs of servers whose containers start without Docker's `no-new-privileges` option. Every other container gets it, which stops processes inside from gaining privileges through setuid binaries such as `sudo`. Only list servers whose users you trust.
+UUIDs of servers whose containers start without Docker's `no-new-privileges` option. Every other container gets it, which stops processes inside from gaining privileges through setuid binaries such as `sudo`. Only list servers whose users you trust. Added in Wings 1.3.0.
 
 Default: `[]`
 
 ### docker.container_namespaces_whitelist <Badge type="info" text="Optional" />
 
-UUIDs of servers whose seccomp profile also allows the syscalls for creating namespaces and mounts (`clone`, `unshare`, `setns`, `mount`, `pivot_root` and related calls), which nested containers and sandboxes inside a server need. Has no effect while `container_apply_seccomp` is off.
+UUIDs of servers whose seccomp profile also allows the syscalls for creating namespaces and mounts (`clone`, `unshare`, `setns`, `mount`, `pivot_root` and related calls), which nested containers and sandboxes inside a server need. Has no effect while `container_apply_seccomp` is off. Added in Wings 1.3.0.
 
 Default: `[]`
 
@@ -1529,13 +1545,13 @@ Default: `0`
 
 ### limits.file_patch_size <Badge type="info" text="Optional" />
 
-The largest file, in MiB, that a single file patch can read or write.
+The largest file, in MiB, that a single file patch can read or write. Added in Wings 1.3.0.
 
 Default: `64`
 
 ### limits.file_patch_total_size <Badge type="info" text="Optional" />
 
-The maximum amount of data, in MiB, that one patch request can read and write across all its files.
+The maximum amount of data, in MiB, that one patch request can read and write across all its files. Added in Wings 1.3.0.
 
 Default: `256`
 
@@ -1839,7 +1855,10 @@ system:
     bind_address: '0.0.0.0'
     bind_port: 2022
     read_only: false
-    key_algorithm: ssh-ed25519
+    key_algorithms:
+      - ssh-mldsa44-ed25519
+      - ssh-ed25519
+    post_quantum_kex: preferred
     disable_password_auth: false
     directory_entry_limit: 20000
     directory_entry_send_amount: 500
@@ -2179,7 +2198,10 @@ system:
     bind_address: '0.0.0.0'
     bind_port: 2022
     read_only: false
-    key_algorithm: ssh-ed25519
+    key_algorithms:
+      - ssh-mldsa44-ed25519
+      - ssh-ed25519
+    post_quantum_kex: preferred
     disable_password_auth: false
     directory_entry_limit: 20000
     directory_entry_send_amount: 500
