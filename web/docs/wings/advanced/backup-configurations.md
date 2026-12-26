@@ -15,26 +15,26 @@ Since Panel 1.2.11, [database backups](../../panel/features/server/backups.md#da
 
 Each configuration uses one **backup disk**, the backend that stores the data. There are eight:
 
-| Backup Disk               | Stores to                                                                                               | Extra config required                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| **Local**                 | The Wings node's local filesystem as a plain tarball                                                    | None                                                                                 |
-| **Ddup-Bak**              | The Wings node's local filesystem, deduplicated via [ddup-bak](https://github.com/0x7d8/ddup-bak)       | None                                                                                 |
-| **Btrfs**                 | A Btrfs snapshot on the Wings node                                                                      | None (host filesystem must be Btrfs)                                                 |
-| **ZFS**                   | A ZFS snapshot on the Wings node                                                                        | None (host filesystem must be ZFS)                                                   |
-| **S3**                    | An S3 (or S3-compatible) bucket                                                                         | S3 credentials and bucket details                                                    |
-| **Restic**                | A [restic](https://restic.net) repository (any backend restic supports)                                 | Restic repository URL, password, and any backend-specific environment variables      |
-| **Proxmox Backup Server** | A [Proxmox Backup Server](https://www.proxmox.com/en/products/proxmox-backup-server/overview) datastore | PBS server URL, datastore, API token, and optionally a server fingerprint            |
-| **Kopia**                 | A [Kopia](https://kopia.io) repository, via a running Kopia repository server                           | Kopia server URL, username, repository password, and optionally a server fingerprint |
+| Backup Disk               | Stores to                                                                                               | Extra config required                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Local**                 | The Wings node's local filesystem as a plain tarball                                                    | None                                                                                            |
+| **Ddup-Bak**              | The Wings node's local filesystem, deduplicated via [ddup-bak](https://github.com/0x7d8/ddup-bak)       | None                                                                                            |
+| **Btrfs**                 | A Btrfs snapshot on the Wings node                                                                      | None (host filesystem must be Btrfs)                                                            |
+| **ZFS**                   | A ZFS snapshot on the Wings node                                                                        | None (host filesystem must be ZFS)                                                              |
+| **S3**                    | An S3 (or S3-compatible) bucket                                                                         | S3 credentials and bucket details                                                               |
+| **Restic**                | A [restic](https://restic.net) repository (any backend restic supports)                                 | Restic repository URL, password, and any backend-specific environment variables                 |
+| **Proxmox Backup Server** | A [Proxmox Backup Server](https://www.proxmox.com/en/products/proxmox-backup-server/overview) datastore | PBS server URL, datastore, API token, and optionally a server fingerprint and an encryption key |
+| **Kopia**                 | A [Kopia](https://kopia.io) repository, via a running Kopia repository server                           | Kopia server URL, username, repository password, and optionally a server fingerprint            |
 
 The four node-local disks (**Local**, **Ddup-Bak**, **Btrfs**, **ZFS**) need no credentials. [`system.backup_directory`](../configuration.md#system-backup-directory) controls the backup storage directory, with a default of `{root_directory}/backups`: `/var/lib/calagopus-wings/backups` on a fresh Linux installation (migrated or custom configurations may use another path). ZFS snapshots remain attached to the server's dataset, with backup metadata stored in the backup directory.
 
 The four remote disks (**S3**, **Restic**, **Proxmox Backup Server** and **Kopia**) need credentials, which the Panel encrypts with its encryption key.
 
-Like **Restic** and **Ddup-Bak**, both **Proxmox Backup Server** and **Kopia** deduplicate at the chunk level. They also deduplicate _incrementally against the previous snapshot of the same server_, so a backup only uploads the chunks that changed since last time. Proxmox Backup Server stores each backup as a `pxar` archive in a PBS datastore; Kopia stores a snapshot in a Kopia repository, reached through a [Kopia repository server](https://kopia.io/docs/repository-server/). Kopia requires the `kopia` binary to be installed on the Wings node; PBS talks to the server over its HTTP API and needs no extra binary.
+**Restic**, **Ddup-Bak**, **Proxmox Backup Server** and **Kopia** deduplicate at the chunk level, so a backup only stores the chunks that changed since last time. Proxmox Backup Server stores each backup as a `pxar` archive in a PBS datastore; Kopia stores a snapshot in a Kopia repository, reached through a [Kopia repository server](https://kopia.io/docs/repository-server/). Kopia requires the `kopia` binary to be installed on the Wings node; PBS talks to the server over its HTTP API and needs no extra binary.
 
 **Ddup-Bak** is **experimental** and stores deduplicated backups locally without a repository password or a separate initialization step. Fresh Wings configurations use Zstd compression; existing configurations keep their selected format. Set [`system.backups.ddup_bak.compression_format`](../configuration.md#system-backups-ddup-bak-compression-format) to `none`, `deflate`, `gzip`, `brotli`, or `zstd`. See [ddup-bak on GitHub](https://github.com/0x7d8/ddup-bak) for details on the format.
 
-**Btrfs** and **ZFS** store backups as filesystem snapshots and need the matching [disk limiter](../disk-limiters/index.md) on the Wings node, because that's what puts each server on its own subvolume or dataset to snapshot. See the [Btrfs](../disk-limiters/btrfs-subvolume.md) and [ZFS](../disk-limiters/zfs-dataset.md) disk limiter guides for the host-side setup. Servers created before their node switched to `btrfs_subvolume` or `zfs_dataset` can't use these backups until you transfer them off the node and back.
+**Btrfs** and **ZFS** store backups as filesystem snapshots and need the matching [disk limiter](../disk-limiters/index.md) on the Wings node, because that's what puts each server on its own subvolume or dataset to snapshot. See the [Btrfs](../disk-limiters/btrfs-subvolume.md) and [ZFS](../disk-limiters/zfs-dataset.md) disk limiter guides for the host-side setup. Servers created before their node switched to `btrfs_subvolume` or `zfs_dataset` can't use these backups until you convert them with `sudo wings migrate-disk-limiter`, which both guides explain.
 
 Restoring a Btrfs or ZFS backup copies the files back out of the snapshot. Since Wings 1.2.10 they keep their permissions and modification times. Older versions restored every file as `0644` with the time of the restore, so scripts and binaries lost their execute bit and a server that runs one failed to start with `Permission denied`.
 
@@ -68,15 +68,15 @@ Before you save, **Test** checks the configuration from a node of your choice. S
 
 The create and edit forms have a **Test** button. Pick a node and click **Run Test**, and that node tries the values currently in the form the way a backup would, so you don't have to save first. The dialog then shows whether the node can use the configuration and how long the check took. If it fails, you also get the error Wings ran into.
 
-| Disk                      | What the test does                                                                                                     |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Local**, **Ddup-Bak**   | Wings writes a small file to the node's backup directory, then deletes it.                                             |
-| **Btrfs**                 | Wings does the same write check and runs `btrfs filesystem df` on the backup and data directories.                     |
-| **ZFS**                   | Wings does the same write check and runs `zfs list` on the data directory.                                             |
-| **S3**                    | The node uploads a small object under `.calagopus-test/` through a presigned URL, and the panel deletes it afterwards. |
-| **Restic**                | Wings runs `restic cat config` against the repository. This checks the password without taking a lock.                 |
-| **Proxmox Backup Server** | Wings lists the datastore's backup groups with the API token, inside the namespace if one is set.                      |
-| **Kopia**                 | Wings connects to the repository server with the username and password, using a throwaway client config.               |
+| Disk                      | What the test does                                                                                                                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Local**, **Ddup-Bak**   | Wings writes a small file to the node's backup directory, then deletes it.                                                                                                        |
+| **Btrfs**                 | Wings does the same write check and runs `btrfs filesystem df` on the backup and data directories.                                                                                |
+| **ZFS**                   | Wings does the same write check and runs `zfs list` on the data directory.                                                                                                        |
+| **S3**                    | The node uploads a small object under `.calagopus-test/` through a presigned URL, and the panel deletes it afterwards.                                                            |
+| **Restic**                | Wings runs `restic cat config` against the repository. This checks the password without taking a lock.                                                                            |
+| **Proxmox Backup Server** | Wings lists the datastore's backup groups with the API token, inside the namespace if one is set. Since Wings 1.3.0 it also checks that the encryption key and its password work. |
+| **Kopia**                 | Wings connects to the repository server with the username and password, using a throwaway client config.                                                                          |
 
 The test runs on one node. If the configuration is assigned to a location, test a node from each network your backups will come from. For Btrfs and ZFS it only checks the tools and the filesystem; whether each server sits on its own subvolume or dataset is checked when a backup runs. If the node has its own restic password file in its Wings config, backups use the node's repository instead of the configured one, and so does the test. For a full check, run a small backup of a server that uses the configuration.
 
@@ -165,7 +165,7 @@ Example of a restic configuration pointing at an S3-compatible endpoint:
 
 === Proxmox Backup Server
 
-Use the **Proxmox Backup Server** disk to store backups in a [Proxmox Backup Server](https://pbs.proxmox.com/docs/) datastore. Each Calagopus backup becomes a PBS snapshot (backup type `host`, backup ID `<prefix>-<server-uuid>`), uploaded as a deduplicated `pxar` archive. Wings authenticates with a PBS [API token](https://pbs.proxmox.com/docs/user-management.html#api-tokens), created in the PBS web UI under **Configuration → Access Control → API Token**.
+Use the **Proxmox Backup Server** disk to store backups in a [Proxmox Backup Server](https://pbs.proxmox.com/docs/) datastore. Each Calagopus backup becomes a PBS snapshot (backup type `host`, backup ID `<prefix>-<server-uuid>`, or `<prefix>-<server-uuid>-db` for database backups), uploaded as a deduplicated `pxar` archive. Wings authenticates with a PBS [API token](https://pbs.proxmox.com/docs/user-management.html#api-tokens), created in the PBS web UI under **Configuration → Access Control → API Token**.
 
 ::: warning Grant permissions to both the user and the token
 PBS tokens are created with **Privilege Separation** on by default. A token like that doesn't inherit its user's permissions, and its own permissions are capped by the user's: it can only do what **both** the user and the token are allowed to do. Giving the role to just one of them gets you `HTTP 403` errors from Wings.
@@ -188,12 +188,36 @@ If you untick **Privilege Separation** when creating the token, it inherits the 
 | **Token ID**                    | The API token in the form `user@realm!token-name`, e.g. `calagopus@pbs!wings`                                                                                                                                                                                                                                                                                                                  |
 | **Token Secret**                | The secret shown when the token was created (encrypted at rest; appears blank on re-edit)                                                                                                                                                                                                                                                                                                      |
 | **TLS Certificate Fingerprint** | Optional. The PBS server's TLS certificate SHA-256 fingerprint (64 hex characters; colons are optional). When set, PBS connections are pinned to this fingerprint. Leave blank to validate the certificate against the Wings node's system trust store instead; only do that if the PBS server presents a certificate from a CA the node already trusts (a self-signed certificate will fail). |
-| **Backup ID Prefix**            | Optional prefix for the PBS backup ID. Defaults to `calagopus`. Wings only deletes snapshots whose backup ID matches `<prefix>-<server-uuid>`, so other snapshots in the datastore are never touched.                                                                                                                                                                                          |
+| **Backup ID Prefix**            | Optional prefix for the PBS backup ID. Defaults to `calagopus`. Wings only deletes snapshots with its own backup IDs, so other snapshots in the datastore are never touched.                                                                                                                                                                                                                   |
+| **Encryption Key Password**     | Since Panel and Wings 1.3.0. Only needed if the key file below has a password (encrypted at rest).                                                                                                                                                                                                                                                                                             |
+| **Encryption Key**              | Since Panel and Wings 1.3.0. Optional. The contents of a PBS key file, see [below](#encrypting-proxmox-backups) (encrypted at rest).                                                                                                                                                                                                                                                           |
 
-![Create Backup Configuration form with the Proxmox Backup Server disk, an example server URL, datastore and token](./images/backup-configurations/pbs.webp)
+![Create Backup Configuration form with the Proxmox Backup Server disk, an example server URL, datastore, token and encryption key](./images/backup-configurations/pbs.webp)
 
 ::: info
 You can read the fingerprint from the PBS web UI dashboard (**Show Fingerprint**) or with `proxmox-backup-manager cert info` on the PBS host. Either the colon-separated form (`AB:CD:...`) or the plain 64-character hex string works. PBS generates a self-signed certificate by default, so unless you replaced it with one from a trusted CA, you need the fingerprint.
+:::
+
+#### Encrypting Proxmox Backups
+
+With an **Encryption Key**, Wings encrypts backups on the node before uploading them, so the PBS server can't read them. Browsing, downloading and restoring in the Panel work as before.
+
+::: warning Update every node to Wings 1.3.0 first
+Older versions ignore the key and keep uploading unencrypted backups, without an error. **Test** passes on them too.
+:::
+
+Create a key file on any machine with `proxmox-backup-client` and paste its contents into the field:
+
+```bash
+proxmox-backup-client key create calagopus.key
+```
+
+It asks for a password, which goes into **Encryption Key Password**. Add `--kdf none` to create the key without one.
+
+The key only applies to new backups. Existing unencrypted ones stay as they are and can still be restored. The first encrypted backup of each server uploads everything again, because it can't reuse the unencrypted chunks.
+
+::: warning Keep a copy of the key file
+Encrypted backups can't be restored without it. If you replace or remove the key, backups made with the old one stop working until you put it back. To switch keys and keep the old backups usable, create a second configuration with the new key.
 :::
 
 === Kopia
@@ -267,11 +291,11 @@ Since Panel 1.2.10, scheduled restic prune jobs also skip a configuration while 
 | Driver                      | Off-node storage | Deduplicates             | Incremental (changed chunks only) | Browse support                        | Extra node software                                                                                  |
 | --------------------------- | ---------------- | ------------------------ | --------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Local**                   | No               | No                       | N/A                               | Only with `zip` or `seven_zip` format | None                                                                                                 |
-| **Ddup-Bak** (experimental) | No               | Yes                      | No                                | Yes                                   | None                                                                                                 |
+| **Ddup-Bak** (experimental) | No               | Yes                      | Yes                               | Yes                                   | None                                                                                                 |
 | **Btrfs**                   | No               | No (filesystem snapshot) | N/A                               | Yes                                   | Btrfs [disk limiter](../disk-limiters/index.md)                                                      |
 | **ZFS**                     | No               | No (filesystem snapshot) | N/A                               | Yes                                   | ZFS [disk limiter](../disk-limiters/index.md)                                                        |
 | **S3**                      | Yes              | No                       | N/A                               | No, full download only                | None                                                                                                 |
-| **Restic**                  | Yes              | Yes                      | No                                | Yes                                   | `restic` binary                                                                                      |
+| **Restic**                  | Yes              | Yes                      | Yes                               | Yes                                   | `restic` binary                                                                                      |
 | **Proxmox Backup Server**   | Yes              | Yes                      | Yes                               | Yes                                   | None (reached over HTTP)                                                                             |
 | **Kopia**                   | Yes              | Yes                      | Yes                               | Yes                                   | `kopia` binary, plus a reachable [Kopia repository server](https://kopia.io/docs/repository-server/) |
 
@@ -283,7 +307,7 @@ A node-local backup is lost if the node is, so use a remote disk for backups tha
 Usually one of these:
 
 - The bucket name is in **Endpoint** as well as **Bucket**, which doubles it in the request path. **Endpoint** should be the bare service URL.
-- The clock on the Wings host or the panel host is off by a few seconds, which breaks request signing. Check `timedatectl` on both.
+- The clock on the Wings host or the panel host is off by more than 15 minutes, which breaks request signing. Check `timedatectl` on both.
 - The key has no permission on the bucket.
 
 Endpoints with a path, like `https://minio.example.com/s3`, aren't supported. Cloudflare R2 works through its S3 endpoint, not through a custom domain on the bucket.
@@ -313,15 +337,25 @@ The repository setting points at a directory inside the repository, or at a pare
 :::
 
 ::: details A backup is stuck at "creating" or "deleting" with no way to remove it {open}
-Restart Wings. Anything still in progress is marked failed, and failed backups can be deleted. Proxmox Backup Server deletions that got stuck because of missing permissions clear themselves after a while.
+Since Panel and Wings 1.3.0, a running backup can be stopped with **Abort** in its menu on the server's **Backups** page, except on Btrfs and ZFS. It's then marked as failed and can be deleted.
+
+If that doesn't help, or on older versions, restart Wings. Anything still in progress is marked failed. Proxmox Backup Server deletions that got stuck because of missing permissions clear themselves after a while.
 :::
 
 ::: details Proxmox Backup Server fails with `PBS denied access (HTTP 403)` even though the token has a role on the datastore {open}
 With **Privilege Separation** on (the PBS default), a token can only do what both it and its user are allowed to do. Add the permission for the user as well as the token. See [the PBS settings](#disk-specific-settings). Deleting backups also needs `DatastorePowerUser` (or anything with `Datastore.Prune`), not just `DatastoreBackup`.
 :::
 
+::: details Proxmox Backup Server fails with `snapshot is encrypted with key ..., but the configured key is ...` or `no encryption key is configured` {open}
+The **Encryption Key** was changed or removed after that backup was made. Put the old key back to use it. See [Encrypting Proxmox Backups](#encrypting-proxmox-backups).
+:::
+
+::: details Proxmox Backup Server fails with `unable to decrypt encryption key` or `encryption key is password protected` {open}
+The **Encryption Key Password** is wrong or missing. It's the one you typed when you created the key file.
+:::
+
 ::: details Backups disappeared after a server transfer or after deleting an old node {open}
-Backups belong to the node that made them. When [transferring a server](../../panel/features/admin/servers.md#transfer), select the backups in the transfer dialog, or they stay behind and are lost when that node is deleted. For remote drivers (S3, restic and Kopia), turn on **Shared** on the configuration so every node can see the same backups and a transferred server keeps them without copying anything.
+Backups belong to the node that made them. When [transferring a server](../../panel/features/admin/servers.md#transfer), select the backups in the transfer dialog, or they stay behind and are lost when that node is deleted. For remote drivers (S3, restic, Proxmox Backup Server and Kopia), turn on **Shared** on the configuration so every node can see the same backups and a transferred server keeps them without copying anything.
 
 It's off by default, so an existing configuration almost certainly needs the change.
 :::
@@ -333,7 +367,7 @@ See [Disk Limiters](../disk-limiters/index.md). When Wings runs in a container, 
 :::
 
 ::: details Backups drag the server's TPS down {open}
-The first snapshot of a server is expensive with any driver, and later ones are incremental. `system.backups.read_limit` and `system.backups.write_limit` throttle the local, S3, restic and Proxmox Backup Server drivers. Kopia, ddup-bak and the ZFS and Btrfs snapshot drivers ignore them.
+Local and S3 backups write a full archive every time. The other drivers only store what changed since the last backup. `system.backups.read_limit` and `system.backups.write_limit` throttle the local, S3, restic and Proxmox Backup Server drivers. Kopia, ddup-bak and the ZFS and Btrfs snapshot drivers ignore them.
 :::
 
 ::: details Large backup downloads fail with a `524` from Cloudflare or a `504` from the proxy {open}
