@@ -4,7 +4,6 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import Badge from './Badge.vue';
 import Card from './Card.vue';
-import ThemeIcon from './ThemeIcon.vue';
 
 export interface LinkCard {
   title: string;
@@ -35,9 +34,9 @@ const external = (href: string) => /^https?:\/\//.test(href);
         padding="md"
         class="card"
       >
-        <ThemeIcon v-if="item.icon" variant="light" size="lg" class="icon" aria-hidden="true">
+        <span v-if="item.icon" class="icon" aria-hidden="true">
           <FontAwesomeIcon :icon="item.icon" />
-        </ThemeIcon>
+        </span>
         <div class="text">
           <strong>
             {{ item.title }}
@@ -57,6 +56,10 @@ const external = (href: string) => /^https?:\/\//.test(href);
 .link-cards {
   container-type: inline-size;
   margin-top: 16px;
+}
+
+.link-cards + .link-cards {
+  margin-top: 12px;
 }
 
 .grid {
@@ -90,6 +93,18 @@ const external = (href: string) => /^https?:\/\//.test(href);
   font-size: 13px;
   line-height: 1.5;
   color: var(--vp-c-text-2);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-blue-light);
+  color: var(--mantine-color-blue-light-color);
 }
 
 .icon :deep(svg) {

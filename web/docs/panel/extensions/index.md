@@ -3,6 +3,68 @@ title: Panel Extensions
 description: 'Extend the Calagopus panel with native Rust extensions: installing, developing, and publishing extensions plus core concept guides.'
 ---
 
+<script setup>
+import { faBoxArchive, faBoxesStacked, faDownload, faFolderTree, faLanguage, faLaptopCode, faPowerOff, faTrashCan } from '@fortawesome/free-solid-svg-icons'
+import LinkCards from '../../../../.vitepress/components/ui/LinkCards.vue'
+
+const using = [
+  {
+    icon: faDownload,
+    title: 'Installing Extensions',
+    text: 'Install a .c7s.zip extension.',
+    href: '/docs/panel/extensions/installing-extensions',
+  },
+  {
+    icon: faPowerOff,
+    title: 'Disabling Extensions',
+    text: 'Turn an extension off without uninstalling or recompiling it.',
+    href: '/docs/panel/extensions/disabling-extensions',
+  },
+  {
+    icon: faTrashCan,
+    title: 'Uninstalling Extensions',
+    text: 'Remove an extension, and what happens to its data.',
+    href: '/docs/panel/extensions/uninstalling-extensions',
+  },
+]
+
+const image = [
+  {
+    icon: faBoxesStacked,
+    title: 'Switching to the Heavy Image',
+    text: 'Move to the :heavy Docker image, which supports extensions.',
+    href: '/docs/panel/extensions/switching-to-the-heavy-image',
+  },
+  {
+    icon: faLanguage,
+    title: 'Patching and Adding Translations',
+    text: "Override the Panel's translations or add a language on the heavy image.",
+    href: '/docs/panel/extensions/patching-translations',
+  },
+]
+
+const building = [
+  {
+    icon: faLaptopCode,
+    title: 'Development Environment',
+    text: 'Set up a local environment for building extensions.',
+    href: '/docs/panel/extensions/dev-environment',
+  },
+  {
+    icon: faFolderTree,
+    title: 'Extension File Structure',
+    text: 'How an extension is laid out across its frontend, backend and database parts.',
+    href: '/docs/panel/extensions/file-structure',
+  },
+  {
+    icon: faBoxArchive,
+    title: 'Getting your Extension ready',
+    text: 'Checks and packaging steps that produce the .c7s.zip users install.',
+    href: '/docs/panel/extensions/getting-your-extension-ready',
+  },
+]
+</script>
+
 # Extensions
 
 Extensions add backend logic, frontend UI and database migrations to the Panel, and can hook into most of its systems. For how they fit into the Panel's architecture, see the [Technical Overview](../overview.md#technical-overview).
@@ -11,23 +73,15 @@ Extensions add backend logic, frontend UI and database migrations to the Panel, 
 
 For operators running a Panel:
 
-| Guide                                                             | What it covers                                                         |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [Installing Extensions](./installing-extensions.md)               | Install a `.c7s.zip` extension                                         |
-| [Disabling Extensions](./disabling-extensions.md)                 | Turn an extension off without uninstalling or recompiling it           |
-| [Uninstalling Extensions](./uninstalling-extensions.md)           | Remove an extension, and what happens to its data                      |
-| [Switching to the Heavy Image](./switching-to-the-heavy-image.md) | Move to the `:heavy` Docker image, which supports extensions           |
-| [Patching and Adding Translations](./patching-translations.md)    | Override the Panel's translations or add a language on the heavy image |
+<LinkCards :items="using" :columns="3" />
+
+<LinkCards :items="image" :columns="2" />
 
 ## Building Extensions
 
 In the order you need them:
 
-| Guide                                                             | What it covers                                                               |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [Development Environment](./dev-environment.md)                   | Set up a local environment for building extensions                           |
-| [Extension File Structure](./file-structure.md)                   | How an extension is laid out across its frontend, backend and database parts |
-| [Getting your Extension ready](./getting-your-extension-ready.md) | Checks and packaging steps that produce the `.c7s.zip` users install         |
+<LinkCards :items="building" :columns="3" />
 
 ## Concepts
 

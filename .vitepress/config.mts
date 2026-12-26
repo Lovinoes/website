@@ -13,7 +13,7 @@ import { aiDocPlugin } from './plugins/ai-doc.ts';
 import { anchorsPlugin } from './plugins/anchors.ts';
 import { writeConfigDocs } from './plugins/config-docs.ts';
 import { detailsTogglePlugin } from './plugins/details-toggle.ts';
-import { generateLlmsArtifacts } from './plugins/llms.ts';
+import { cleanMarkdownExport, generateLlmsArtifacts } from './plugins/llms.ts';
 import { imageAssetsPlugin, imageMime, writeImageManifest } from './plugins/mcp-images.ts';
 import { recordPage, writePageManifest } from './plugins/mcp-manifest.ts';
 import { movedPagesPlugin } from './plugins/moved-pages.ts';
@@ -73,6 +73,8 @@ export default withMermaid({
           route: '/ai-doc/extensions.md',
           title: 'Extensions',
           sourceDir: 'docs/panel/extensions',
+          renderFile: ({ relativePath, content }) =>
+            `<!-- ${relativePath} -->\n\n${cleanMarkdownExport(content, `docs/panel/extensions/${relativePath}`).trim()}\n`,
         },
       ]),
       imagetools({

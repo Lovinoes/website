@@ -100,6 +100,22 @@ function compareFaqMarkdown(page: string): string {
   return ['## Frequently Asked Questions', ...questions].join('\n\n');
 }
 
+function linkCardsMarkdown(source: string, name: string, page: string): string {
+  const list = source.match(new RegExp(`^const ${name} = \\[\\n([\\s\\S]*?)^\\]`, 'm'))?.[1];
+  if (!list) throw new Error(`Can't find the "${name}" link cards in ${page}`);
+  const field = (item: string, key: string) => item.match(new RegExp(`^ +${key}:\\s*(['"])(.*)\\1,$`, 'm'))?.[2];
+
+  return list
+    .split(/^ {2}\},?$/m)
+    .filter((item) => item.trim())
+    .map((item) => {
+      const [title, text, href] = ['title', 'text', 'href'].map((key) => field(item, key));
+      if (!title || !text || !href) throw new Error(`Can't read the "${name}" link cards in ${page}`);
+      return `- [${title}](${href}): ${text}`;
+    })
+    .join('\n');
+}
+
 function homeMarkdown(source: string): string {
   return [
     '# Calagopus',
@@ -120,7 +136,7 @@ function homeMarkdown(source: string): string {
   ].join('\n\n');
 }
 
-function cleanMarkdownExport(source: string, page: string): string {
+export function cleanMarkdownExport(source: string, page: string): string {
   const expand = MARKDOWN_EXPANDERS[page];
   if (expand) return absoluteLinks(expand(source), page);
 
@@ -129,6 +145,7 @@ function cleanMarkdownExport(source: string, page: string): string {
     .replace(/<script setup(?:\s[^>]*)?>[\s\S]*?<\/script>\s*/g, '')
     .replace(/<style(?:\s[^>]*)?>[\s\S]*?<\/style>\s*/g, '')
     .replace(/<FeatureTable\s+id="([^"]+)"\s*\/>/g, (_, id) => featureTableMarkdown(id))
+    .replace(/<LinkCards :items="(\w+)"[^>]*\/>/g, (_, name) => linkCardsMarkdown(source, name, page))
     .replace(/<CompareFaq\s*\/>/g, () => compareFaqMarkdown(page))
     .replace(/<HomePage\s*\/>/g, () => homeMarkdown(source))
     .replace(/ *<Badge [^>]*text="([^"]+)"[^>]*\/>/g, ' ($1)')
