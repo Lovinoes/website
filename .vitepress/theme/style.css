@@ -109,15 +109,6 @@ body * {
   --vp-c-text-3: var(--mantine-color-dimmed);
 }
 
-/* Hero actions as Mantine size="md" Buttons instead of VitePress pills. */
-.VPHome .VPHero .VPButton.medium {
-  padding: 0 calc(1.375rem * var(--mantine-scale));
-  border-radius: var(--mantine-radius-default);
-  font-size: var(--mantine-font-size-md);
-  font-weight: var(--mantine-font-weight-medium);
-  line-height: calc(2.625rem * var(--mantine-scale) - 2px);
-}
-
 /* Theme switch: the circular reveal (index.ts) is the only motion, no UA crossfade underneath it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -143,13 +134,6 @@ body * {
 .VPLocalSearchBox .shell .search-bar:focus-within,
 .VPNavBar .VPNavBarSearch .VPNavBarSearchButton:focus-visible {
   border-color: var(--mantine-primary-color-filled);
-}
-
-/* Hidden until theme/page-transition.ts fades it in. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not(.content-ready) .VPContent {
-    animation: fade-in 200ms ease 2s both;
-  }
 }
 
 .VPLocalSearchBox > .backdrop {

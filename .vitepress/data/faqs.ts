@@ -6,11 +6,11 @@ export interface Faq {
 export const faqs: Faq[] = [
   {
     q: 'How is Calagopus different from Pterodactyl?',
-    a: "Calagopus is built in Rust, where Pterodactyl uses PHP. On identical hardware it serves between 162x and 583x Pterodactyl's panel API throughput, depending on the CPU quota, and Rust rules out whole classes of memory-safety bugs. There is a migration guide for existing Pterodactyl installs.",
+    a: 'Calagopus is built in Rust, where Pterodactyl uses PHP. On identical hardware, version 1.2.11 serves between 162x and 583x the panel API throughput of Pterodactyl 1.15.2, depending on the CPU and its quota, and Rust rules out whole classes of memory-safety bugs. There is a migration guide for existing Pterodactyl installs.',
   },
   {
-    q: 'What games does Calagopus support?',
-    a: 'Calagopus uses eggs to describe how a game is installed and started. Anything that runs in a Linux Docker container can be managed, including Minecraft (Java and Bedrock), Rust, ARK, Valheim, FiveM, and many more.',
+    q: 'What can I host with Calagopus?',
+    a: 'You can run web apps, Discord bots and game servers such as Minecraft, Rust and Valheim in Linux Docker containers. A template called an egg tells Calagopus how to install and start each service.',
   },
   {
     q: 'Is Calagopus free to use?',

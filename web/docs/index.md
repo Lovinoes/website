@@ -1,6 +1,6 @@
 ---
 title: Documentation
-description: 'Official Calagopus documentation: install the panel, deploy Wings on game server nodes, and build custom extensions.'
+description: 'Official Calagopus documentation: install the panel, deploy Wings on your nodes, and build custom extensions.'
 prev: false
 next: false
 ---
@@ -23,7 +23,7 @@ const start = [
   {
     icon: faCircleInfo,
     title: 'What is Calagopus?',
-    text: 'What it is, how it differs from Pterodactyl and Pelican, and which games it runs.',
+    text: 'What it is, how it differs from Pterodactyl and Pelican, and what you can host.',
     href: '/docs/about/what-is-calagopus',
   },
   {
@@ -51,7 +51,7 @@ const sections = [
   {
     icon: faServer,
     title: 'Wings',
-    text: 'The daemon on each node that runs game servers in Docker containers.',
+    text: 'The daemon on each node that runs your services in Docker containers.',
     href: '/docs/wings/',
   },
   {

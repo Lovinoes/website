@@ -111,7 +111,7 @@ const hasAvatar = (section: SponsorSection): boolean =>
       </div>
     </div>
 
-    <p class="featured-more more-links">
+    <p class="featured-more">
       <a href="/docs/about/sponsors">See everyone who sponsors Calagopus</a>
     </p>
   </section>
@@ -270,6 +270,15 @@ const hasAvatar = (section: SponsorSection): boolean =>
   margin-top: 20px;
   text-align: center;
   font-size: 14px;
+}
+
+.featured-more a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.featured-more a:hover {
+  color: var(--vp-c-brand-2);
 }
 
 @media (max-width: 640px) {
