@@ -8,9 +8,12 @@ export async function init(externalDiagrams: ExternalDiagramDefinition[]): Promi
   await mermaid.registerExternalDiagrams(externalDiagrams);
 }
 
+let renders = 0;
+
 export async function render(id: string, code: string, config: MermaidConfig): Promise<string> {
   const mermaid = await load();
   mermaid.initialize(config);
-  const { svg } = await mermaid.render(id, code);
+  // A reused ID would draw into the copy in the image viewer.
+  const { svg } = await mermaid.render(`${id}-${++renders}`, code);
   return svg;
 }

@@ -206,6 +206,11 @@ body * {
   min-height: 260px;
 }
 
+/* .vp-doc's line height cuts off diagram text. */
+.vp-doc .mermaid p {
+  line-height: inherit;
+}
+
 .VPSidebarItem.level-0 {
   padding-bottom: 12px !important;
 }
