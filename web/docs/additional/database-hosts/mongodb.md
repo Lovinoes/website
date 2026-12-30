@@ -41,10 +41,15 @@ services:
       - '0.0.0.0:27017:27017'
 ```
 
-Start the service and open a `mongosh` shell inside the container:
+Start the service:
 
 ```bash
 sudo docker compose up -d
+```
+
+Give it a few seconds to start, then open a `mongosh` shell inside the container:
+
+```bash
 sudo docker compose exec mongodb mongosh
 ```
 
@@ -99,10 +104,15 @@ sudo docker compose exec mongodb mongosh --username calagopus --password --authe
 
 === APT (Debian / Ubuntu)
 
-Follow the [official MongoDB installation guide for Debian/Ubuntu](https://www.mongodb.com/docs/manual/administration/install-community/?linux-distribution=ubuntu&linux-package=default&operating-system=linux&search-linux=with-search-linux) to add the MongoDB repository and install the package, then enable and start the service and connect with `mongosh`:
+Follow the [official MongoDB installation guide for Debian/Ubuntu](https://www.mongodb.com/docs/manual/administration/install-community/?linux-distribution=ubuntu&linux-package=default&operating-system=linux&search-linux=with-search-linux) to add the MongoDB repository and install the package, then enable and start the service:
 
 ```bash
 sudo systemctl enable --now mongod
+```
+
+Give it a few seconds to start, then connect:
+
+```bash
 mongosh
 ```
 
@@ -152,10 +162,15 @@ mongosh --username calagopus --password --authenticationDatabase admin
 
 === RPM (RHEL / Fedora / Rocky / Alma)
 
-Follow the [official MongoDB installation guide for RHEL/Fedora](https://www.mongodb.com/docs/manual/administration/install-community/?linux-distribution=red-hat&linux-package=default&operating-system=linux&search-linux=with-search-linux) to add the MongoDB repository and install the package, then enable and start the service and connect with `mongosh`:
+Follow the [official MongoDB installation guide for RHEL/Fedora](https://www.mongodb.com/docs/manual/administration/install-community/?linux-distribution=red-hat&linux-package=default&operating-system=linux&search-linux=with-search-linux) to add the MongoDB repository and install the package, then enable and start the service:
 
 ```bash
 sudo systemctl enable --now mongod
+```
+
+Give it a few seconds to start, then connect:
+
+```bash
 mongosh
 ```
 
@@ -194,6 +209,13 @@ security:
   authorization: enabled
 net:
   bindIp: 0.0.0.0
+```
+
+If `sudo firewall-cmd --state` prints `running`, open port `27017`. The second command keeps it open after a reboot:
+
+```bash
+sudo firewall-cmd --add-port=27017/tcp
+sudo firewall-cmd --permanent --add-port=27017/tcp
 ```
 
 Restart MongoDB and verify that authentication is working:

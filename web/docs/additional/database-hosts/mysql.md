@@ -39,10 +39,15 @@ services:
       - '0.0.0.0:3306:3306'
 ```
 
-Start the service, then open a shell inside the container to continue with user setup. The `ports` entry already accepts connections from the panel and Wings nodes.
+Start the service. The `ports` entry already accepts connections from the panel and Wings nodes:
 
 ```bash
 sudo docker compose up -d
+```
+
+Give it about ten seconds to start, then open a shell inside the container:
+
+```bash
 sudo docker compose exec mariadb mariadb -u root -p
 ```
 
@@ -60,10 +65,9 @@ Run the interactive security script to set a root password, remove anonymous use
 sudo mariadb-secure-installation
 ```
 
-By default, MariaDB only listens on `127.0.0.1`. To accept connections from the panel and Wings nodes, edit `/etc/mysql/mariadb.conf.d/50-server.cnf`:
+By default, MariaDB only listens on `127.0.0.1`. To accept connections from the panel and Wings nodes, change the `bind-address` line in `/etc/mysql/mariadb.conf.d/50-server.cnf`:
 
 ```ini
-[mysqld]
 bind-address = 0.0.0.0
 ```
 
@@ -76,6 +80,14 @@ sudo mariadb -u root -p
 
 === RPM (RHEL / Fedora / Rocky / Alma)
 
+On RHEL, Rocky and Alma 8, first switch from MariaDB 10.3 to 10.11. The old one lacks the commands below:
+
+```bash
+sudo dnf module enable -y mariadb:10.11
+```
+
+Install MariaDB:
+
 ```bash
 sudo dnf install -y mariadb-server
 sudo systemctl enable --now mariadb
@@ -87,17 +99,16 @@ Run the interactive security script:
 sudo mariadb-secure-installation
 ```
 
-By default, MariaDB only listens on `127.0.0.1`. To accept connections from the panel and Wings nodes, edit `/etc/my.cnf.d/mariadb-server.cnf`:
-
-```ini
-[mysqld]
-bind-address = 0.0.0.0
-```
-
-Restart MariaDB and connect as root:
+MariaDB already accepts connections from other machines here. If `sudo firewall-cmd --state` prints `running`, open port `3306`. The second command keeps it open after a reboot:
 
 ```bash
-sudo systemctl restart mariadb
+sudo firewall-cmd --add-port=3306/tcp
+sudo firewall-cmd --permanent --add-port=3306/tcp
+```
+
+Connect as root:
+
+```bash
 sudo mariadb -u root -p
 ```
 

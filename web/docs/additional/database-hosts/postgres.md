@@ -43,10 +43,15 @@ services:
       - '0.0.0.0:5432:5432'
 ```
 
-Start the service, then open a `psql` shell inside the container to continue with user setup. The `ports` entry already exposes the port.
+Start the service. The `ports` entry already exposes the port:
 
 ```bash
 sudo docker compose up -d
+```
+
+Give it a few seconds to start, then open a `psql` shell inside the container:
+
+```bash
 sudo docker compose exec postgres psql -U postgres
 ```
 
@@ -58,7 +63,7 @@ sudo apt install -y postgresql
 sudo systemctl enable --now postgresql
 ```
 
-By default, PostgreSQL only listens on `127.0.0.1` and uses `ident` authentication for local connections, so update both. The config directory is typically `/etc/postgresql/<version>/main/`.
+By default, PostgreSQL only accepts connections from the same machine. To change that, edit two files in `/etc/postgresql/<version>/main/`.
 
 Edit `postgresql.conf`:
 
@@ -81,24 +86,40 @@ sudo -u postgres psql
 
 === RPM (RHEL / Fedora / Rocky / Alma)
 
+On RHEL, Rocky and Alma 8, first switch from PostgreSQL 10 to 16:
+
+```bash
+sudo dnf module enable -y postgresql:16
+```
+
+Install PostgreSQL:
+
 ```bash
 sudo dnf install -y postgresql-server postgresql-contrib
 sudo postgresql-setup --initdb
 sudo systemctl enable --now postgresql
 ```
 
-By default, PostgreSQL only listens on `127.0.0.1` and uses `ident` authentication for local connections, so update both. The data directory is typically `/var/lib/pgsql/data/`.
+By default, PostgreSQL only accepts connections from the same machine. To change that, edit two files in `/var/lib/pgsql/data/`.
 
-Edit `postgresql.conf`:
+Edit `postgresql.conf`. RHEL, Rocky and Alma 9 need the second line, or the panel can't log in:
 
 ```ini
 listen_addresses = '*'
+password_encryption = scram-sha-256
 ```
 
-Edit `pg_hba.conf` and add:
+Edit `pg_hba.conf` and add this line above the other `host` lines:
 
 ```text
 host    all             all             0.0.0.0/0               scram-sha-256
+```
+
+If `sudo firewall-cmd --state` prints `running`, open port `5432`. The second command keeps it open after a reboot:
+
+```bash
+sudo firewall-cmd --add-port=5432/tcp
+sudo firewall-cmd --permanent --add-port=5432/tcp
 ```
 
 Restart PostgreSQL and connect as the default `postgres` superuser:
