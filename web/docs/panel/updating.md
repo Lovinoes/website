@@ -74,6 +74,7 @@ These commands target the named package and any required dependencies. Schedule 
 sudo systemctl stop calagopus-panel
 sudo curl -L "https://github.com/calagopus/panel/releases/latest/download/panel-rs-$(uname -m)-linux" -o /usr/local/bin/calagopus-panel
 sudo chmod +x /usr/local/bin/calagopus-panel
+cd /etc/calagopus
 sudo /usr/local/bin/calagopus-panel version
 sudo systemctl start calagopus-panel
 ```
@@ -81,6 +82,7 @@ sudo systemctl start calagopus-panel
 ```powershell [Windows]
 nssm stop "Calagopus Panel"
 Invoke-WebRequest "https://github.com/calagopus/panel/releases/latest/download/panel-rs-x86_64-windows.exe" -OutFile "C:\bin\calagopus-panel.exe"
+cd C:\bin
 calagopus-panel version
 nssm start "Calagopus Panel"
 ```

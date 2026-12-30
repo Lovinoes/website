@@ -44,6 +44,21 @@ sudo chmod +x /usr/local/bin/wings
 sudo /usr/local/bin/wings version
 ```
 
+On RHEL, Rocky or Alma, also run this, so `sudo wings` works later on:
+
+```bash
+sudo ln -s /usr/local/bin/wings /usr/bin/
+```
+
+## Open the Ports
+
+On Fedora, RHEL, Rocky or Alma, open `8080` for the Panel and browsers and `2022` for SFTP if `sudo firewall-cmd --state` prints `running`. The second command keeps them open after a reboot:
+
+```bash
+sudo firewall-cmd --add-port=8080/tcp --add-port=2022/tcp
+sudo firewall-cmd --permanent --add-port=8080/tcp --add-port=2022/tcp
+```
+
 ## Configure Wings
 
 On a fresh installation, Wings starts in setup mode when no configuration file exists. You can start it in the foreground:

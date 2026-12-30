@@ -169,7 +169,7 @@ The old Wings is still what runs. Check `wings version`, and that the service fi
 You left out `--override`. Run it again with it:
 
 ```bash
-sudo wings service-install --override
+sudo /usr/local/bin/wings service-install --override
 ```
 :::
 
@@ -177,7 +177,7 @@ sudo wings service-install --override
 The old service file is still in place. Replace it:
 
 ```bash
-sudo wings service-install --override
+sudo /usr/local/bin/wings service-install --override
 ```
 :::
 

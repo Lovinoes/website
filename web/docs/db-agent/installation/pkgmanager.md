@@ -107,21 +107,26 @@ curl -sSL https://get.docker.com/ | sudo CHANNEL=stable bash
 ```
 
 Otherwise refer to the [official Docker installation guide](https://docs.docker.com/engine/install).
+
+If the script prints `unable to enable the docker service`, reboot. On RHEL, Rocky and Alma 10, Docker needs their newest kernel.
 :::
 
 ### Install DB Agent
 
+The `ln` line makes `sudo calagopus-db-agent` work on all of these systems. `dnf` checks the signed package list instead of each package, so you can ignore Fedora's `skipped OpenPGP checks` warning:
+
 ```bash
-sudo rpm --import https://packages.calagopus.com/pubring.gpg
 sudo tee /etc/yum.repos.d/calagopus.repo > /dev/null <<EOF
 [calagopus]
 name=Calagopus Repository
 baseurl=https://packages.calagopus.com/rpm
 enabled=1
-gpgcheck=1
+gpgcheck=0
+repo_gpgcheck=1
 gpgkey=https://packages.calagopus.com/pubring.gpg
 EOF
 sudo dnf install -y calagopus-db-agent
+sudo ln -s /usr/local/bin/calagopus-db-agent /usr/bin/
 sudo calagopus-db-agent version
 ```
 
@@ -130,7 +135,7 @@ sudo calagopus-db-agent version
 If you'd prefer to type `db-agent` instead of `calagopus-db-agent`, create a symlink:
 
 ```bash
-sudo ln -s $(whereis -b calagopus-db-agent | awk '{print $2}') /usr/local/bin/db-agent
+sudo ln -s /usr/local/bin/calagopus-db-agent /usr/bin/db-agent
 ```
 
 ### Configure DB Agent
@@ -158,6 +163,13 @@ This creates and enables a systemd or OpenRC service (auto-detected) that starts
 ```bash
 sudo calagopus-db-agent service-install
 sudo systemctl status db-agent --no-pager
+```
+
+If `sudo firewall-cmd --state` prints `running`, open `8090` for the Panel and the ports of the databases you use: `5432` PostgreSQL, `3306` MariaDB, `27017` MongoDB, `6379` Redis, `9000` ClickHouse. This opens `8090` and MariaDB. The second command keeps them open after a reboot:
+
+```bash
+sudo firewall-cmd --add-port=8090/tcp --add-port=3306/tcp
+sudo firewall-cmd --permanent --add-port=8090/tcp --add-port=3306/tcp
 ```
 
 === APK (Alpine)

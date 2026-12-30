@@ -102,21 +102,26 @@ curl -sSL https://get.docker.com/ | sudo CHANNEL=stable bash
 ```
 
 Otherwise refer to the [official Docker installation guide](https://docs.docker.com/engine/install).
+
+If the script prints `unable to enable the docker service`, reboot. On RHEL, Rocky and Alma 10, Docker needs their newest kernel.
 :::
 
 ### Install Wings
 
+The `ln` line makes `sudo calagopus-wings` work on all of these systems. `dnf` checks the signed package list instead of each package, so you can ignore Fedora's `skipped OpenPGP checks` warning:
+
 ```bash
-sudo rpm --import https://packages.calagopus.com/pubring.gpg
 sudo tee /etc/yum.repos.d/calagopus.repo > /dev/null <<EOF
 [calagopus]
 name=Calagopus Repository
 baseurl=https://packages.calagopus.com/rpm
 enabled=1
-gpgcheck=1
+gpgcheck=0
+repo_gpgcheck=1
 gpgkey=https://packages.calagopus.com/pubring.gpg
 EOF
 sudo dnf install -y calagopus-wings
+sudo ln -s /usr/local/bin/calagopus-wings /usr/bin/
 sudo calagopus-wings version
 ```
 
@@ -125,7 +130,16 @@ sudo calagopus-wings version
 If you'd prefer to type `wings` instead of `calagopus-wings`, create a symlink:
 
 ```bash
-sudo ln -s $(whereis -b calagopus-wings | awk '{print $2}') /usr/local/bin/wings
+sudo ln -s /usr/local/bin/calagopus-wings /usr/bin/wings
+```
+
+### Open the Ports
+
+If `sudo firewall-cmd --state` prints `running`, open `8080` for the Panel and browsers and `2022` for SFTP. The second command keeps them open after a reboot:
+
+```bash
+sudo firewall-cmd --add-port=8080/tcp --add-port=2022/tcp
+sudo firewall-cmd --permanent --add-port=8080/tcp --add-port=2022/tcp
 ```
 
 ### Configure Wings

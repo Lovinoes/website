@@ -13,7 +13,7 @@ Install Calagopus Panel directly from the APT, RPM or APK repository, or from th
 
 This installs PostgreSQL, Valkey and the Panel. Already have PostgreSQL and Valkey? Leave out the lines that install and start them. You can substitute Redis for Valkey, though Valkey is notably faster.
 
-If you only plan to run a single node (Panel + Wings on the same host), pick the **All-in-One** block. It bundles Wings alongside the Panel so you don't need to install it separately.
+If you only plan to run a single node (Panel + Wings on the same host), pick the **All-in-One** block. It bundles Wings alongside the Panel so you don't need to install it separately. Wings needs [Docker](https://docs.docker.com/engine/install), so install that first.
 
 Select your package manager:
 
@@ -45,6 +45,7 @@ sudo curl -fsSL https://packages.calagopus.com/pub.gpg -o /usr/share/keyrings/ca
 echo "deb [signed-by=/usr/share/keyrings/calagopus-archive-keyring.gpg] https://packages.calagopus.com/deb stable main" | sudo tee /etc/apt/sources.list.d/calagopus.list
 sudo apt update
 sudo apt install -y calagopus-panel-aio
+sudo ln -s /usr/local/bin/calagopus-panel-aio /usr/bin/calagopus-panel
 ```
 :::
 
@@ -63,7 +64,7 @@ SQL
 
 sudo mkdir -p /etc/calagopus
 sudo curl -o /etc/calagopus/.env https://raw.githubusercontent.com/calagopus/panel/refs/heads/main/.env.example
-RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)
+RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
 sudo sed -i -e "s/CHANGEME/$RANDOM_STRING/g" /etc/calagopus/.env
 sudo sed -i -e "s|^DATABASE_URL=.*|DATABASE_URL=\"postgresql://calagopus:$DB_PASSWORD@localhost:5432/panel\"|" /etc/calagopus/.env
 ```
@@ -96,45 +97,65 @@ The panel is now available at `http://<your-server-ip>:8000` and will show the O
 
 === RPM (RHEL / Fedora / Rocky / Alma)
 
+### Add the PostgreSQL Repository
+
+RHEL, Rocky and Alma 8 also need EPEL for Valkey, and their built-in PostgreSQL module turned off. PostgreSQL's repository has nothing for Fedora on ARM, so use [Docker](./docker.md) there.
+
+::: code-group
+```bash [Fedora (x86_64)]
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/F-$(rpm -E %fedora)-x86_64/pgdg-fedora-repo-latest.noarch.rpm
+```
+
+```bash [RHEL / Rocky / Alma 9+]
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-$(rpm -E %rhel)-$(uname -m)/pgdg-redhat-repo-latest.noarch.rpm
+```
+
+```bash [RHEL / Rocky / Alma 8]
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-$(uname -m)/pgdg-redhat-repo-latest.noarch.rpm
+sudo dnf -qy module disable postgresql
+sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+```
+:::
+
 ### Install the Packages
 
-This example is for Fedora 43 (x86_64). On anything else, take the first line from the [PostgreSQL RPM guide](https://www.postgresql.org/download/linux/redhat/).
+The `ln` line makes `sudo calagopus-panel` work on all of these systems. `dnf` checks the signed package list instead of each package, so you can ignore Fedora's `skipped OpenPGP checks` warning:
 
 ::: code-group
 ```bash [Panel]
-sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/F-43-x86_64/pgdg-fedora-repo-latest.noarch.rpm
 sudo dnf install -y postgresql18-server postgresql18-contrib valkey
 sudo /usr/pgsql-18/bin/postgresql-18-setup initdb
 sudo systemctl enable --now postgresql-18 valkey
 
-sudo rpm --import https://packages.calagopus.com/pubring.gpg
 sudo tee /etc/yum.repos.d/calagopus.repo > /dev/null <<EOF
 [calagopus]
 name=Calagopus Repository
 baseurl=https://packages.calagopus.com/rpm
 enabled=1
-gpgcheck=1
+gpgcheck=0
+repo_gpgcheck=1
 gpgkey=https://packages.calagopus.com/pubring.gpg
 EOF
 sudo dnf install -y calagopus-panel
+sudo ln -s /usr/local/bin/calagopus-panel /usr/bin/
 ```
 
 ```bash [All-in-One]
-sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/F-43-x86_64/pgdg-fedora-repo-latest.noarch.rpm
 sudo dnf install -y postgresql18-server postgresql18-contrib valkey
 sudo /usr/pgsql-18/bin/postgresql-18-setup initdb
 sudo systemctl enable --now postgresql-18 valkey
 
-sudo rpm --import https://packages.calagopus.com/pubring.gpg
 sudo tee /etc/yum.repos.d/calagopus.repo > /dev/null <<EOF
 [calagopus]
 name=Calagopus Repository
 baseurl=https://packages.calagopus.com/rpm
 enabled=1
-gpgcheck=1
+gpgcheck=0
+repo_gpgcheck=1
 gpgkey=https://packages.calagopus.com/pubring.gpg
 EOF
 sudo dnf install -y calagopus-panel-aio
+sudo ln -s /usr/local/bin/calagopus-panel-aio /usr/bin/calagopus-panel
 ```
 :::
 
@@ -153,7 +174,7 @@ SQL
 
 sudo mkdir -p /etc/calagopus
 sudo curl -o /etc/calagopus/.env https://raw.githubusercontent.com/calagopus/panel/refs/heads/main/.env.example
-RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)
+RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
 sudo sed -i -e "s/CHANGEME/$RANDOM_STRING/g" /etc/calagopus/.env
 sudo sed -i -e "s|^DATABASE_URL=.*|DATABASE_URL=\"postgresql://calagopus:$DB_PASSWORD@localhost:5432/panel\"|" /etc/calagopus/.env
 ```
@@ -179,6 +200,20 @@ This creates and enables a service that starts on boot, then shows its status:
 sudo calagopus-panel service-install
 sudo systemctl status calagopus-panel --no-pager
 ```
+
+If `sudo firewall-cmd --state` prints `running`, open port `8000`, plus `2022` for SFTP on All-in-One. The second command keeps it open after a reboot:
+
+::: code-group
+```bash [Panel]
+sudo firewall-cmd --add-port=8000/tcp
+sudo firewall-cmd --permanent --add-port=8000/tcp
+```
+
+```bash [All-in-One]
+sudo firewall-cmd --add-port=8000/tcp --add-port=2022/tcp
+sudo firewall-cmd --permanent --add-port=8000/tcp --add-port=2022/tcp
+```
+:::
 
 The panel is now available at `http://<your-server-ip>:8000` and will show the OOBE (Out Of Box Experience) setup screen.
 
@@ -213,6 +248,7 @@ wget -q -O /etc/apk/keys/calagopus.rsa.pub https://packages.calagopus.com/apk/ca
 echo "https://packages.calagopus.com/apk" >> /etc/apk/repositories
 apk update
 apk add calagopus-panel-aio
+ln -s /usr/local/bin/calagopus-panel-aio /usr/bin/calagopus-panel
 ```
 :::
 
@@ -231,7 +267,7 @@ SQL
 
 mkdir -p /etc/calagopus
 curl -o /etc/calagopus/.env https://raw.githubusercontent.com/calagopus/panel/refs/heads/main/.env.example
-RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)
+RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
 sed -i -e "s/CHANGEME/$RANDOM_STRING/g" /etc/calagopus/.env
 sed -i -e "s|^DATABASE_URL=.*|DATABASE_URL=\"postgresql://calagopus:$DB_PASSWORD@localhost:5432/panel\"|" /etc/calagopus/.env
 ```
@@ -301,7 +337,7 @@ SQL
 
 sudo mkdir -p /etc/calagopus
 sudo curl -o /etc/calagopus/.env https://raw.githubusercontent.com/calagopus/panel/refs/heads/main/.env.example
-RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)
+RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
 sudo sed -i -e "s/CHANGEME/$RANDOM_STRING/g" /etc/calagopus/.env
 sudo sed -i -e "s|^DATABASE_URL=.*|DATABASE_URL=\"postgresql://calagopus:$DB_PASSWORD@localhost:5432/panel\"|" /etc/calagopus/.env
 ```

@@ -44,12 +44,18 @@ sudo chmod +x /usr/local/bin/calagopus-db-agent
 sudo /usr/local/bin/calagopus-db-agent version
 ```
 
+On RHEL, Rocky or Alma, also run this, so `sudo calagopus-db-agent` works later on:
+
+```bash
+sudo ln -s /usr/local/bin/calagopus-db-agent /usr/bin/
+```
+
 ### Add an Alias (Optional)
 
 If you'd prefer to type `db-agent` instead of `calagopus-db-agent`, create a symlink:
 
 ```bash
-sudo ln -s /usr/local/bin/calagopus-db-agent /usr/local/bin/db-agent
+sudo ln -s /usr/local/bin/calagopus-db-agent /usr/bin/db-agent
 ```
 
 ## Configure DB Agent
@@ -85,6 +91,13 @@ calagopus-db-agent service-install
 rc-service db-agent status
 ```
 :::
+
+On Fedora, RHEL, Rocky or Alma, check `sudo firewall-cmd --state`. If it prints `running`, open `8090` for the Panel and the ports of the databases you use: `5432` PostgreSQL, `3306` MariaDB, `27017` MongoDB, `6379` Redis, `9000` ClickHouse. This opens `8090` and MariaDB. The second command keeps them open after a reboot:
+
+```bash
+sudo firewall-cmd --add-port=8090/tcp --add-port=3306/tcp
+sudo firewall-cmd --permanent --add-port=8090/tcp --add-port=3306/tcp
+```
 
 ## Next Steps
 

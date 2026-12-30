@@ -20,7 +20,25 @@ Run `sudo -v` first so a password prompt doesn't swallow the rest of a pasted bl
 
 Skip this if you already have them. You can substitute Redis for Valkey, though Valkey is notably faster.
 
-On APT, first add the PostgreSQL repository following [this guide](https://wiki.postgresql.org/wiki/Apt). The RPM example is for Fedora 43 (x86_64). On anything else, take the first line from the [PostgreSQL RPM guide](https://www.postgresql.org/download/linux/redhat/).
+On APT, first add the PostgreSQL repository following [this guide](https://wiki.postgresql.org/wiki/Apt). On RPM, first run the block for your system. RHEL, Rocky and Alma 8 also need EPEL for Valkey, and their built-in PostgreSQL module turned off. PostgreSQL's repository has nothing for Fedora on ARM, so use [Docker](./docker.md) there.
+
+::: code-group
+```bash [Fedora (x86_64)]
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/F-$(rpm -E %fedora)-x86_64/pgdg-fedora-repo-latest.noarch.rpm
+```
+
+```bash [RHEL / Rocky / Alma 9+]
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-$(rpm -E %rhel)-$(uname -m)/pgdg-redhat-repo-latest.noarch.rpm
+```
+
+```bash [RHEL / Rocky / Alma 8]
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-$(uname -m)/pgdg-redhat-repo-latest.noarch.rpm
+sudo dnf -qy module disable postgresql
+sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+```
+:::
+
+Then install both:
 
 ::: code-group
 ```bash [APT]
@@ -30,7 +48,6 @@ sudo systemctl enable --now postgresql valkey-server
 ```
 
 ```bash [RPM]
-sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/F-43-x86_64/pgdg-fedora-repo-latest.noarch.rpm
 sudo dnf install -y postgresql18-server postgresql18-contrib valkey
 sudo /usr/pgsql-18/bin/postgresql-18-setup initdb
 sudo systemctl enable --now postgresql-18 valkey
@@ -42,8 +59,12 @@ sudo systemctl enable --now postgresql-18 valkey
 ```bash
 sudo curl -L "https://github.com/calagopus/panel/releases/latest/download/panel-rs-$(uname -m)-linux" -o /usr/local/bin/calagopus-panel
 sudo chmod +x /usr/local/bin/calagopus-panel
+```
 
-sudo /usr/local/bin/calagopus-panel version
+On RHEL, Rocky or Alma, also run this, so `sudo calagopus-panel` works later on:
+
+```bash
+sudo ln -s /usr/local/bin/calagopus-panel /usr/bin/
 ```
 
 ### 3. Create the Database and Configuration
@@ -61,7 +82,7 @@ SQL
 
 sudo mkdir -p /etc/calagopus
 sudo curl -o /etc/calagopus/.env https://raw.githubusercontent.com/calagopus/panel/refs/heads/main/.env.example
-RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)
+RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
 sudo sed -i -e "s/CHANGEME/$RANDOM_STRING/g" /etc/calagopus/.env
 sudo sed -i -e "s|^DATABASE_URL=.*|DATABASE_URL=\"postgresql://calagopus:$DB_PASSWORD@localhost:5432/panel\"|" /etc/calagopus/.env
 ```
@@ -86,6 +107,13 @@ This creates and enables a systemd service that starts on boot, then shows its s
 ```bash
 sudo /usr/local/bin/calagopus-panel service-install
 sudo systemctl status calagopus-panel --no-pager
+```
+
+On Fedora, RHEL, Rocky or Alma, open port `8000` if `sudo firewall-cmd --state` prints `running`. The second command keeps it open after a reboot:
+
+```bash
+sudo firewall-cmd --add-port=8000/tcp
+sudo firewall-cmd --permanent --add-port=8000/tcp
 ```
 
 If everything went well, the panel is available at `http://<your-server-ip>:8000` and will show the OOBE (Out Of Box Experience) setup screen.
@@ -115,10 +143,10 @@ Under **System variables**, find `Path`, click **Edit**, then **New**, and add t
 ![Show ENVs](./images/env.webp)
 ![Add PATH](./images/path.webp)
 
-Click OK on both dialogs. Open a new terminal and verify:
+Click OK on both dialogs. Open a new terminal and check that it prints the path to the executable:
 
 ```powershell
-calagopus-panel version
+where.exe calagopus-panel
 ```
 
 ### 3. Create the Database and Configuration
@@ -151,7 +179,7 @@ DATABASE_URL="postgresql://calagopus:yourPassword@localhost:5432/panel"
 From the same folder, set `APP_ENCRYPTION_KEY` to a random value:
 
 ```powershell
-$RandomString = -join ((65..90) + (97..122) + (48..57) | Get-Random -Count 16 | ForEach-Object {[char]$_})
+$RandomString = -join ((65..90) + (97..122) + (48..57) | Get-Random -Count 32 | ForEach-Object {[char]$_})
 (Get-Content .env) -replace 'CHANGEME', $RandomString | Set-Content .env
 ```
 
