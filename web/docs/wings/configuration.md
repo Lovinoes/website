@@ -1296,6 +1296,20 @@ The size (in `MiB`) of `/dev/shm` inside containers. `0` leaves Docker's own def
 
 Default: `0`
 
+### docker.container_runtime <Badge type="info" text="Optional" />
+
+The runtime Docker starts server, installer and script containers with. Available since Wings 1.3.0.
+
+- `auto`: Docker's own default runtime, normally `runc`.
+- `gvisor`: gVisor, requested from Docker as `runsc`.
+- `kata`: Kata Containers, requested from Docker as `io.containerd.kata.v2`.
+
+The runtime has to be installed on the host first, and a running server switches on its next restart. See [gVisor and Kata Containers](./advanced/gvisor-and-kata.md) for the setup and what each runtime doesn't support. This option can only be set in `config.yml`, not from the Panel.
+
+Options: `auto`, `gvisor`, `kata`
+
+Default: `auto`
+
 ### docker.container_pid_limit <Badge type="info" text="Optional" />
 
 The maximum number of processes (PIDs) allowed to run simultaneously within a single container.
@@ -1688,7 +1702,7 @@ Even with panel config updates enabled, a set of paths is stripped out of every 
 
 - Node identity: `uuid`, `token`, `token_id`, `remote`, `remote_headers`
 - Paths: `system.root_directory`, `system.log_directory`, `system.data`, `system.diffs_directory`, `system.vmount_directory`, `system.archive_directory`, `system.backup_directory`, `system.tmp_directory`, `system.passwd.directory`, `system.backups.restic.repository`, `system.backups.restic.password_file`, `system.backups.restic.environment`, `system.backups.mounting.path`, `docker.lxcfs.directory`, `tundra.data_directory`, `tundra.binary`
-- Host access: `system.username`, `system.user`, `system.passwd`, `docker.socket`, `tundra.image`, `tundra.source_image`, `allowed_mounts`, `allowed_devices`
+- Host access: `system.username`, `system.user`, `system.passwd`, `docker.socket`, `docker.container_runtime`, `tundra.image`, `tundra.source_image`, `allowed_mounts`, `allowed_devices`
 - Listener and egress: `api.host`, `api.port`, `api.ssl`, `api.trusted_proxies`, `api.disable_remote_download`, `api.remote_download_blocked_cidrs`, `api.schedule.steps.http_request`
 - The flags themselves: `ignore_panel_config_updates`, `ignore_panel_wings_upgrades`
 
@@ -2012,6 +2026,7 @@ docker:
     background_refresh: false
   tmpfs_size: 100
   shm_size: 0
+  container_runtime: auto
   container_pid_limit: 5120
   container_apply_seccomp: true
   container_no_new_privileges_whitelist: []
@@ -2355,6 +2370,7 @@ docker:
     background_refresh: false
   tmpfs_size: 100
   shm_size: 0
+  container_runtime: auto
   container_pid_limit: 5120
   container_apply_seccomp: true
   container_no_new_privileges_whitelist: []

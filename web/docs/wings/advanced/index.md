@@ -1,10 +1,10 @@
 ---
 title: Advanced Wings Setups
-description: 'Advanced Wings setups: backup configurations, exposing Wings from a homelab network, the private network between servers, and running Wings with Podman.'
+description: 'Advanced Wings setups: backup configurations, exposing Wings from a homelab network, the private network between servers, running Wings with Podman, and gVisor and Kata Containers.'
 ---
 
 <script setup>
-import { faBoxArchive, faCube, faHouseSignal, faNetworkWired } from '@fortawesome/free-solid-svg-icons'
+import { faBoxArchive, faCube, faHouseSignal, faNetworkWired, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import LinkCards from '../../../../.vitepress/components/ui/LinkCards.vue'
 
 const guides = [
@@ -31,6 +31,12 @@ const guides = [
     title: 'Running Wings with Podman',
     text: 'Run Wings with rootful or rootless Podman instead of Docker.',
     href: '/docs/wings/advanced/running-wings-with-podman',
+  },
+  {
+    icon: faShieldHalved,
+    title: 'gVisor and Kata Containers',
+    text: "Put another layer of isolation between your servers and the node's kernel. Requires Wings 1.3.0, which is not released yet.",
+    href: '/docs/wings/advanced/gvisor-and-kata',
   },
 ]
 </script>

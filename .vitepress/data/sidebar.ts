@@ -368,6 +368,7 @@ export const docsSidebar: DefaultTheme.SidebarItem[] = [
           { text: 'Exposing Wings in a Homelab', link: '/docs/wings/advanced/exposing-wings-in-a-homelab' },
           { text: 'The Private Network', link: '/docs/wings/advanced/private-network' },
           { text: 'Running Wings with Podman', link: '/docs/wings/advanced/running-wings-with-podman' },
+          { text: 'gVisor and Kata Containers', link: '/docs/wings/advanced/gvisor-and-kata' },
         ],
       },
     ],

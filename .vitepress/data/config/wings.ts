@@ -1271,6 +1271,13 @@ export const wingsConfigDoc: ConfigDoc = {
           default: 0,
         },
         {
+          key: 'docker.container_runtime',
+          description:
+            "The runtime Docker starts server, installer and script containers with. Available since Wings 1.3.0.\n\n- `auto`: Docker's own default runtime, normally `runc`.\n- `gvisor`: gVisor, requested from Docker as `runsc`.\n- `kata`: Kata Containers, requested from Docker as `io.containerd.kata.v2`.\n\nThe runtime has to be installed on the host first, and a running server switches on its next restart. See [gVisor and Kata Containers](./advanced/gvisor-and-kata.md) for the setup and what each runtime doesn't support. This option can only be set in `config.yml`, not from the Panel.",
+          default: 'auto',
+          values: ['auto', 'gvisor', 'kata'],
+        },
+        {
           key: 'docker.container_pid_limit',
           description:
             'The maximum number of processes (PIDs) allowed to run simultaneously within a single container.',
@@ -1664,7 +1671,7 @@ export const wingsConfigDoc: ConfigDoc = {
             {
               type: 'info',
               title: 'Options the panel can never change',
-              body: 'Even with panel config updates enabled, a set of paths is stripped out of every patch the panel sends, so change them locally in `config.yml` or through environment overrides:\n\n- Node identity: `uuid`, `token`, `token_id`, `remote`, `remote_headers`\n- Paths: `system.root_directory`, `system.log_directory`, `system.data`, `system.diffs_directory`, `system.vmount_directory`, `system.archive_directory`, `system.backup_directory`, `system.tmp_directory`, `system.passwd.directory`, `system.backups.restic.repository`, `system.backups.restic.password_file`, `system.backups.restic.environment`, `system.backups.mounting.path`, `docker.lxcfs.directory`, `tundra.data_directory`, `tundra.binary`\n- Host access: `system.username`, `system.user`, `system.passwd`, `docker.socket`, `tundra.image`, `tundra.source_image`, `allowed_mounts`, `allowed_devices`\n- Listener and egress: `api.host`, `api.port`, `api.ssl`, `api.trusted_proxies`, `api.disable_remote_download`, `api.remote_download_blocked_cidrs`, `api.schedule.steps.http_request`\n- The flags themselves: `ignore_panel_config_updates`, `ignore_panel_wings_upgrades`\n\nThe rest of the patch still applies, the forbidden keys are dropped silently rather than failing the whole update.',
+              body: 'Even with panel config updates enabled, a set of paths is stripped out of every patch the panel sends, so change them locally in `config.yml` or through environment overrides:\n\n- Node identity: `uuid`, `token`, `token_id`, `remote`, `remote_headers`\n- Paths: `system.root_directory`, `system.log_directory`, `system.data`, `system.diffs_directory`, `system.vmount_directory`, `system.archive_directory`, `system.backup_directory`, `system.tmp_directory`, `system.passwd.directory`, `system.backups.restic.repository`, `system.backups.restic.password_file`, `system.backups.restic.environment`, `system.backups.mounting.path`, `docker.lxcfs.directory`, `tundra.data_directory`, `tundra.binary`\n- Host access: `system.username`, `system.user`, `system.passwd`, `docker.socket`, `docker.container_runtime`, `tundra.image`, `tundra.source_image`, `allowed_mounts`, `allowed_devices`\n- Listener and egress: `api.host`, `api.port`, `api.ssl`, `api.trusted_proxies`, `api.disable_remote_download`, `api.remote_download_blocked_cidrs`, `api.schedule.steps.http_request`\n- The flags themselves: `ignore_panel_config_updates`, `ignore_panel_wings_upgrades`\n\nThe rest of the patch still applies, the forbidden keys are dropped silently rather than failing the whole update.',
             },
           ],
         },
