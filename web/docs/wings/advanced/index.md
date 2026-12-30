@@ -1,11 +1,11 @@
 ---
 title: Advanced Wings Setups
-description: 'Advanced Wings setups: local backup configurations, exposing Wings from a homelab network, the private network between servers, and running Wings with Podman.'
+description: 'Advanced Wings setups: local backup configurations, exposing Wings from a homelab network, the private network between servers, running Wings with Podman, and gVisor and Kata Containers.'
 ---
 
 # Advanced
 
-A few setup tasks for less common situations: keeping local backups, exposing Wings from behind a home network, and running it under Podman instead of Docker.
+A few setup tasks for less common situations: keeping local backups, exposing Wings from behind a home network, running it under Podman instead of Docker, and isolating servers with gVisor or Kata Containers.
 
 ::::tabs
 === Backup Configurations
@@ -19,4 +19,7 @@ Connect servers across nodes so they reach each other without going over the pub
 
 === Running Wings with Podman
 Run Wings using Podman instead of Docker. See [Running Wings with Podman](./running-wings-with-podman.md).
+
+=== gVisor and Kata Containers
+Put another layer of isolation between your servers and the node's kernel. Requires Wings 1.3.0, which is not released yet. See [gVisor and Kata Containers](./gvisor-and-kata.md).
 ::::
