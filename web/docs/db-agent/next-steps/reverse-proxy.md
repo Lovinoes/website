@@ -314,7 +314,7 @@ WebSocket upgrades aren't getting through. On Nginx, confirm the `map` block exi
 :::
 
 ::: details A database import fails with `413 Request Entity Too Large` {open}
-The proxy still has a body limit. Set `client_max_body_size 0` on Nginx or `LimitRequestBody 0` on Apache, and remove any `request_body` block on Caddy.
+The proxy still has a body limit. Set `client_max_body_size 0` on Nginx, and remove any `request_body` block on Caddy.
 :::
 
 ::: details Large imports or exports die partway through, always after about the same time {open}

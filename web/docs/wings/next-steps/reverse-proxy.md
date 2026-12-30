@@ -403,7 +403,7 @@ WebSocket upgrades aren't getting through. On Nginx, confirm the `map` block exi
 :::
 
 ::: details Uploads, server transfers or file copies to this node fail with `413 Request Entity Too Large` {open}
-The proxy still has a body limit. Set `client_max_body_size 0` on Nginx or Nginx Proxy Manager, `LimitRequestBody 0` on Apache, and remove any `request_body` block on Caddy.
+The proxy still has a body limit. Set `client_max_body_size 0` on Nginx or Nginx Proxy Manager, and remove any `request_body` block on Caddy.
 :::
 
 ::: details Uploads fail with `417 Expectation Failed` and a message about the file size {open}
