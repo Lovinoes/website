@@ -11,7 +11,7 @@ Calagopus is developed on [GitHub](https://github.com/calagopus). Not sure where
 Please don't share it publicly until there's a fix.
 
 - **Email:** [security@calagopus.com](mailto:security@calagopus.com). If the details are sensitive, encrypt them with our [PGP key](https://github.com/calagopus/branding/blob/main/SECURITY-PGP.md).
-- **GitHub:** send a private report for the [Panel](https://github.com/calagopus/panel/security/advisories/new) or the [DB Agent](https://github.com/calagopus/db-agent/security/advisories/new). For everything else, use email.
+- **GitHub:** send a private report for the [Panel](https://github.com/calagopus/panel/security/advisories/new), [Wings](https://github.com/calagopus/wings/security/advisories/new) or the [DB Agent](https://github.com/calagopus/db-agent/security/advisories/new). For everything else, use email.
 
 Tell us what the problem is and how to reproduce it. See also [Reporting a vulnerability](./security.md#reporting-a-vulnerability).
 :::

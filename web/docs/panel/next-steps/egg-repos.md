@@ -51,7 +51,7 @@ Syncing doesn't install any eggs; it fills the repository's Eggs tab and the [Eg
 
 The quickest way is the **Available** tab of [**Admin → Egg Library**](../features/admin/egg-library.md#available). It shows the eggs of all your repositories as cards. Search for the egg, click **Install**, confirm the nest (the repository's default nest is preselected), and click **Install** again. To read the egg's documentation first, click its card (the book icon before Panel 1.3.0).
 
-You can also install eggs while creating a server (**Can't find it? Install one from a repository** under the egg dropdown) or from a nest's **Import** > **from Repository** menu.
+You can also install eggs while creating a server (**Can't find it? Install one from a repository** at the egg dropdown) or from a nest's **Import** > **from Repository** menu.
 
 To install several eggs at once, open the repository's [**Eggs** tab](../features/admin/egg-repositories.md#eggs-tab), which lists every egg in the repository.
 

@@ -16,7 +16,7 @@ Wings will run fine in this setup, but game servers are CPU- and RAM-intensive w
 :::
 
 ::: info Why the container runs as root
-The AIO image runs Wings as root by default, it needs that to manage other containers via the Docker socket mounted in step 5. This is a deliberate, documented design choice with kernel-enforced isolation around it. See [Daemon isolation](../../../about/security#daemon-isolation-wings) for what that does and doesn't expose, and how to enable rootless mode if you'd rather not run as root.
+The AIO image runs Wings as root by default, because it needs that to manage other containers via the Docker socket mounted in step 5. See [Daemon isolation](../../../about/security#daemon-isolation-wings) for what that does and doesn't expose, and how to enable rootless mode if you'd rather not run as root.
 :::
 
 ## 1. Create the Docker network

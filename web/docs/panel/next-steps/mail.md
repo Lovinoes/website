@@ -35,7 +35,7 @@ Changing **Host** or **Port** clears the saved username and password, so enter t
 
 ## Sendmail
 
-Pick **Sendmail Command** if the panel runs as a binary or package install and the server already has a mail program like Postfix or msmtp. The Docker images only have busybox's sendmail, which passes mail on to an SMTP server anyway, so use SMTP there.
+Pick **Sendmail Command** if the panel runs as a binary or package install and the server already has a mail program like Postfix or msmtp. The Docker images don't include one, so use SMTP there.
 
 Set **Command** to the program's path, like `/usr/sbin/sendmail`, and fill in **From Address**. The panel runs it as `<Command> -i -f <From Address> -- <recipient>`. **Command** can't have extra arguments, so wrap them in a script if you need any:
 

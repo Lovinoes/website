@@ -63,7 +63,7 @@ Once you have your URLs, your claims and your scopes, go to [**Admin → OAuth P
 Then, click on the Create button and you should see a page like this:
 ![Create OAuth provider page](./files/images/create.webp)
 
-Fill out the fields on that page. The sections below explain each one, with examples from <a href="/oauth2/pocket-id.yml" download>Download <code>pocket-id.yml</code> ➚</a>.
+Fill out the fields on that page. The sections below explain each one, with examples from <a href="/oauth2/pocket-id.yml" download><code>pocket-id.yml</code></a>.
 
 ## General Information
 

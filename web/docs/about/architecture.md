@@ -22,7 +22,7 @@ When enabled, the Panel also caches decrypted secrets, but only in the local in-
 
 The Wings Daemon is a lightweight agent that runs on remote servers to manage game server instances. It communicates with the Calagopus Panel via an API, allowing the panel to control and monitor game servers remotely. Each Wings Daemon can manage multiple game servers, and multiple Wings Daemons can be connected to a single panel.
 
-[More about Wings ›](../wings/overview.md)
+[More about Wings](../wings/overview.md)
 
 ## DB Agent
 
@@ -30,7 +30,7 @@ DB Agent is a database proxy and provisioning agent that runs PostgreSQL, MariaD
 
 DB Agent authenticates and routes connections itself: the username sent by the client encodes a structured identifier (`u<short-uuid>_<label>`) that DB Agent looks up to find which container to route the connection to, independent of which database engine backs it. Once authenticated, DB Agent relays the connection to the matching container over a Unix socket. A separate REST API (secured with a bearer token, distinct from the database ports) is used by the Panel to provision instances, databases, and users, and to collect stats.
 
-[More about DB Agent ›](../db-agent/overview.md)
+[More about DB Agent](../db-agent/overview.md)
 
 ## Tundra
 
@@ -42,7 +42,7 @@ The Panel decides which nodes are on the network and which server may reach whic
 
 Because the Panel is not in the data path, established tunnels keep carrying traffic while the Panel is unreachable. Only changes wait until it is back. A planned restart of the daemon, for an update or a configuration change, hands its open sockets and flows to the new process in place, so upgrading a node does not disconnect anything.
 
-[More about the Private Network ›](../wings/advanced/private-network.md)
+[More about the Private Network](../wings/advanced/private-network.md)
 
 ## Basic Architecture
 

@@ -305,7 +305,7 @@ The `name` becomes a URL segment: registering `mcfunction` makes `/server/<id>/f
 Your `content` component's props are typed for you:
 
 ```tsx
-import type { FileEditorStringContentProps } from 'shared/src/registries/pages/server/files.ts';
+import type { FileEditorStringContentProps } from 'shared/src/registries/pages/server/files/index.ts';
 
 export default function McFunctionEditor({ content, setContent, readOnly, context }: FileEditorStringContentProps) {
   /* ... */
@@ -413,7 +413,7 @@ ctx.extensionRegistry.elements
   );
 ```
 
-The file manager is the only place in the Panel that offers a second editor engine: users pick Monaco or Pierre in the editor settings, and only the handlers for the engine they picked run. Every other editor in the Panel (the YAML editors, the email template editor, the database query console, the node log viewer and the egg installation script editor) always uses Monaco. A feature that only hooks Monaco therefore goes missing for Pierre users on this one screen without any error, so hook both engines.
+The file manager is the only place in the Panel that offers a second editor engine: users pick Monaco or Pierre in the editor settings, and only the handlers for the engine they picked run. Every other editor in the Panel (the YAML editors, the email template editor, the database query console, the node log viewer and the egg installation script editor) always uses Monaco. A feature that only hooks Monaco therefore goes missing for Pierre users on this one screen without any error, so hook both engines. Since Panel 1.3.0 users can also pick VS Code, which opens files on a page of its own where no extension handlers run.
 
 The Pierre handler receives the Panel's `PierreEditorHandle` (`getValue`, `setValue`, `applyEdits`, `setCarets`, `focus`) and the raw `@pierre/diffs` `Editor` instance behind it, which is where `setMarkers`, `setSelections`, `undo` and `getViewState` live. Both registries also take `addDiffOnMountHandler` for the diff views, meaning the revision comparison and the save-conflict modal. The Pierre diff view is read-only and hands its handler only the handle.
 

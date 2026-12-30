@@ -45,4 +45,4 @@ const guides = [
 
 Setup guides for less common situations.
 
-<LinkCards :items="guides" :columns="2" />
+<LinkCards :items="guides" />
