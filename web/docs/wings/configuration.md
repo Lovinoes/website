@@ -9,6 +9,16 @@ description: Reference for every Wings configuration option in config.yml, with 
 
 This page is a reference for all Wings configuration options. The configuration file is located at `/etc/calagopus-wings/config.yml` on Linux (`C:\ProgramData\Calagopus-Wings\config.yml` on Windows).
 
+::: info All-in-One
+On Docker, the file is `wings-config.yml` next to your `compose.yml`.
+
+A package install writes a temporary file on every start, so changes to it are lost. To keep them, add [`AIO_BASE_WINGS_CONFIGURATION`](../panel/environment.md#aio-base-wings-configuration) to `/etc/calagopus/.env` and restart the Panel. It creates the file, which you can then edit:
+
+```ini
+AIO_BASE_WINGS_CONFIGURATION=/etc/calagopus/wings-config.yml
+```
+:::
+
 ::: info Migrating from Pterodactyl/Pelican
 If no `-c`/`--config` flag is passed and `/etc/calagopus-wings/config.yml` doesn't exist, Wings automatically looks for a config at `/etc/pterodactyl/config.yml`, then `/etc/pelican/config.yml`, then `./config.yml`, in that order, and uses the first one it finds. This means an existing Pterodactyl or Pelican Wings install keeps working without moving its config file, though it's recommended to migrate to the `calagopus-wings` path when convenient.
 :::
@@ -1063,6 +1073,14 @@ Default: `0`
 
 ## Docker Configuration
 
+### executor <Badge type="info" text="Optional" />
+
+What runs the server containers. `wslc` is Windows only and uses WSL's own containers instead of Docker. Added in Wings 1.3.0. Changes need a Wings restart.
+
+Options: `docker`, `wslc`
+
+Default: `docker`
+
 ### docker.socket <Badge type="info" text="Optional" />
 
 The path to the Docker daemon socket or HTTP address.
@@ -1703,6 +1721,7 @@ Even with panel config updates enabled, a set of paths is stripped out of every 
 - Node identity: `uuid`, `token`, `token_id`, `remote`, `remote_headers`
 - Paths: `system.root_directory`, `system.log_directory`, `system.data`, `system.diffs_directory`, `system.vmount_directory`, `system.archive_directory`, `system.backup_directory`, `system.tmp_directory`, `system.passwd.directory`, `system.backups.restic.repository`, `system.backups.restic.password_file`, `system.backups.restic.environment`, `system.backups.mounting.path`, `docker.lxcfs.directory`, `tundra.data_directory`, `tundra.binary`
 - Host access: `system.username`, `system.user`, `system.passwd`, `docker.socket`, `docker.container_runtime`, `tundra.image`, `tundra.source_image`, `allowed_mounts`, `allowed_devices`
+- Container settings, since Wings 1.3.0: `docker.network.mode`, `docker.userns_mode`, `docker.mount_options`, `docker.container_apply_seccomp`, `docker.container_apparmor_profile`, `docker.container_sysctls`, `docker.container_no_new_privileges_whitelist`, `docker.container_namespaces_whitelist`
 - Listener and egress: `api.host`, `api.port`, `api.ssl`, `api.trusted_proxies`, `api.disable_remote_download`, `api.remote_download_blocked_cidrs`, `api.schedule.steps.http_request`
 - The flags themselves: `ignore_panel_config_updates`, `ignore_panel_wings_upgrades`
 
@@ -1981,6 +2000,7 @@ system:
       download_concurrency: 4
   transfers:
     download_limit: 0
+executor: docker
 docker:
   socket: /var/run/docker.sock
   server_name_in_container_name: false
@@ -2325,6 +2345,7 @@ system:
       download_concurrency: 4
   transfers:
     download_limit: 0
+executor: docker
 docker:
   socket: //./pipe/docker_engine
   server_name_in_container_name: false

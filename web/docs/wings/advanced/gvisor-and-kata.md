@@ -131,6 +131,7 @@ Open the node's configuration file. Where it is depends on how you installed Win
 | Package or binary          | `/etc/calagopus-wings/config.yml`              |
 | Docker Compose             | `config/config.yml` next to your `compose.yml` |
 | All-in-One, Docker Compose | `wings-config.yml` next to your `compose.yml`  |
+| All-in-One, package        | [Set a file first](../configuration.md)        |
 
 Find the existing [`container_runtime`](../configuration.md#docker-container-runtime) line under `docker:` and change its value. Don't add a second `docker:` block, or Wings won't start.
 
@@ -179,6 +180,8 @@ sudo docker compose restart wings
 ```bash
 sudo docker compose restart web
 ```
+
+On a package install, run `sudo systemctl restart calagopus-panel` instead.
 
 ::::
 
