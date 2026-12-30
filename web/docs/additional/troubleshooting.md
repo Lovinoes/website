@@ -150,7 +150,8 @@ The setup step stored in the database is stuck. Mark it finished with the CLI an
 sudo docker compose exec web calagopus-panel oobe finish
 
 # Binary or package
-calagopus-panel oobe finish
+cd /etc/calagopus
+sudo calagopus-panel oobe finish
 ```
 
 The `oobe` commands exist since Panel 1.1.3. Up to 1.2.9 they saved the step under a key the panel never read, so on those versions `oobe finish` changes nothing; use the SQL below or update first. From 1.0.11 to 1.2.9 the web wizard saved its steps under the same wrong key, so finishing the wizard couldn't clear a stuck step either. Panel 1.2.10 also deletes the stale key while migrating.
@@ -177,7 +178,7 @@ sudo docker compose exec db psql -U panel panel -c "delete from settings where k
 :::
 
 ::: details Lost the admin password, or need another admin {open}
-The CLI manages users without the web interface. On Docker, prefix the commands with `sudo docker compose exec web`:
+The CLI manages users without the web interface. On Docker, prefix the commands with `sudo docker compose exec web`. On a binary or package install, run them with `sudo` from `/etc/calagopus`:
 
 ```bash
 calagopus-panel users reset-password
@@ -307,7 +308,11 @@ The AIO node's token can't be reset, and the node can't be deleted while you run
 ## Wings Won't Start
 
 ::: details `sudo: wings: command not found` on a binary install {open}
-Some distributions leave `/usr/local/bin` out of the path `sudo` uses, RHEL 8 and its relatives among them. Use the full path, like `sudo /usr/local/bin/wings`.
+Some distributions leave `/usr/local/bin` out of the path `sudo` uses, RHEL, Rocky and Alma among them. Use the full path, like `sudo /usr/local/bin/wings`.
+:::
+
+::: details `Dependency failed for wings.service`, or `Cannot connect to the Docker daemon`, on RHEL, Rocky or Alma 10 {open}
+Docker needs their newest kernel, and the server still runs an older one. Reboot, and Docker starts.
 :::
 
 ::: details `address already in use` on port `8080` or `2022` {open}
@@ -324,7 +329,7 @@ sudo ss -tlnp | grep 8080
 A stale unit file from an earlier install. `sudo wings service-install` refuses to overwrite an existing one and prints `service file already exists`, so pass `--override`:
 
 ```bash
-sudo wings service-install --override
+sudo /usr/local/bin/wings service-install --override
 sudo systemctl daemon-reload
 sudo systemctl restart wings
 ```
@@ -506,7 +511,7 @@ Postgres won't let a non-superuser act as the roles it creates. Make the panel u
 :::
 
 ::: details The connection test times out {open}
-The database only listens on `127.0.0.1`. Bind it to `0.0.0.0` and allow the user from the panel's address; see [Configuring Remote Access](./database-hosts/mysql.md#installation).
+The database only listens on `127.0.0.1`, or a firewall blocks its port. Bind it to `0.0.0.0`, open the port and allow the user from the panel's address, as in the [database host guides](./database-hosts/index.md).
 
 A host imported from Pterodactyl often still says `127.0.0.1`, which points at the panel container itself once the panel runs in Docker. Change it to the database host's real address.
 :::
