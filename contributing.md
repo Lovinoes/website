@@ -81,9 +81,9 @@ If you move or rename a page, update the links to it and add the old URL to `.vi
 
 ### Frontmatter
 
-- **`description`**: required, ideally under 170 characters. Put it in quotes if it contains a colon.
-- **`title`**: only if the H1 isn't clear enough in a browser tab, like `Admin Settings` for a page titled `Settings`.
-- **`prev: false`** and **`next: false`**: `prev` on the first page of a top-level sidebar group, `next` on the last one, and both on pages that aren't in the sidebar.
+- `description`: required, ideally under 170 characters. Put it in quotes if it contains a colon.
+- `title`: only if the H1 isn't clear enough in a browser tab, like `Admin Settings` for a page titled `Settings`.
+- `prev: false` and `next: false`: `prev` on the first page of a top-level sidebar group, `next` on the last one, and both on pages that aren't in the sidebar.
 
 `pnpm run check-frontmatter` tells you what's missing.
 

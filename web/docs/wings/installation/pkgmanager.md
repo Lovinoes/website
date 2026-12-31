@@ -103,7 +103,7 @@ curl -sSL https://get.docker.com/ | sudo CHANNEL=stable bash
 
 Otherwise refer to the [official Docker installation guide](https://docs.docker.com/engine/install).
 
-If the script prints `unable to enable the docker service`, reboot. On RHEL, Rocky and Alma 10, Docker needs their newest kernel.
+If the script prints `unable to enable the docker service`, reboot. On RHEL, Rocky and Alma 10, the server still runs an older kernel than Docker needs.
 :::
 
 ### Install Wings

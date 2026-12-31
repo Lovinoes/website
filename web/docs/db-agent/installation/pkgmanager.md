@@ -108,7 +108,7 @@ curl -sSL https://get.docker.com/ | sudo CHANNEL=stable bash
 
 Otherwise refer to the [official Docker installation guide](https://docs.docker.com/engine/install).
 
-If the script prints `unable to enable the docker service`, reboot. On RHEL, Rocky and Alma 10, Docker needs their newest kernel.
+If the script prints `unable to enable the docker service`, reboot. On RHEL, Rocky and Alma 10, the server still runs an older kernel than Docker needs.
 :::
 
 ### Install DB Agent
@@ -165,7 +165,7 @@ sudo calagopus-db-agent service-install
 sudo systemctl status db-agent --no-pager
 ```
 
-If `sudo firewall-cmd --state` prints `running`, open `8090` for the Panel and the ports of the databases you use: `5432` PostgreSQL, `3306` MariaDB, `27017` MongoDB, `6379` Redis, `9000` ClickHouse. This opens `8090` and MariaDB. The second command keeps them open after a reboot:
+If `sudo firewall-cmd --state` prints `running`, open `8090` for the Panel and the ports of the databases you use: `5432` PostgreSQL, `3306` MariaDB, `27017` MongoDB, `6379` Redis, `9000` ClickHouse. This example opens `8090` and `3306`. The second command keeps them open after a reboot:
 
 ```bash
 sudo firewall-cmd --add-port=8090/tcp --add-port=3306/tcp

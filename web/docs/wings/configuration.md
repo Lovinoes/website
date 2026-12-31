@@ -12,7 +12,7 @@ This page is a reference for all Wings configuration options. The configuration 
 ::: info All-in-One
 On Docker, the file is `wings-config.yml` next to your `compose.yml`.
 
-A package install writes a temporary file on every start, so changes to it are lost. To keep them, add [`AIO_BASE_WINGS_CONFIGURATION`](../panel/environment.md#aio-base-wings-configuration) to `/etc/calagopus/.env` and restart the Panel. It creates the file, which you can then edit:
+A package install writes a temporary file on every start, so changes to it are lost. To keep them, set [`AIO_BASE_WINGS_CONFIGURATION`](../panel/environment.md#aio-base-wings-configuration) in `/etc/calagopus/.env`, restart the Panel and edit the file it creates:
 
 ```ini
 AIO_BASE_WINGS_CONFIGURATION=/etc/calagopus/wings-config.yml
@@ -622,7 +622,7 @@ Default: `true`
 
 ### system.crash_detection.detect_clean_exit_as_crash <Badge type="info" text="Optional" />
 
-Whether to treat a clean exit as a server crash. That is exit code `0`, or since Wings 1.3.0 any code in `clean_exit_codes`.
+Whether to treat a clean exit as a server crash. A clean exit is exit code `0`, or since Wings 1.3.0 any code in `clean_exit_codes`.
 
 Default: `true`
 
@@ -634,7 +634,7 @@ Default: `60`
 
 ### system.crash_detection.clean_exit_codes <Badge type="info" text="Optional" />
 
-The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code. Added in Wings 1.3.0.
+The exit codes that count as a clean exit. A process killed for running out of memory never counts as a clean exit, whatever its code. Added in Wings 1.3.0.
 
 Default:
 

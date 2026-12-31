@@ -99,7 +99,7 @@ The panel is now available at `http://<your-server-ip>:8000` and will show the O
 
 ### Add the PostgreSQL Repository
 
-RHEL, Rocky and Alma 8 also need EPEL for Valkey, and their built-in PostgreSQL module turned off. PostgreSQL's repository has nothing for Fedora on ARM, so use [Docker](./docker.md) there.
+Run the block for your system. The one for RHEL, Rocky and Alma 8 also adds EPEL for Valkey and turns off the built-in PostgreSQL module. PostgreSQL's repository has nothing for Fedora on ARM, so use [Docker](./docker.md) there.
 
 ::: code-group
 ```bash [Fedora (x86_64)]

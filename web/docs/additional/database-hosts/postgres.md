@@ -43,7 +43,7 @@ services:
       - '0.0.0.0:5432:5432'
 ```
 
-Start the service. The `ports` entry already exposes the port:
+Start the service. The `ports` entry already lets the panel and Wings nodes connect:
 
 ```bash
 sudo docker compose up -d

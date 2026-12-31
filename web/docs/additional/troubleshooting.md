@@ -308,11 +308,11 @@ The AIO node's token can't be reset, and the node can't be deleted while you run
 ## Wings Won't Start
 
 ::: details `sudo: wings: command not found` on a binary install {open}
-Some distributions leave `/usr/local/bin` out of the path `sudo` uses, RHEL, Rocky and Alma among them. Use the full path, like `sudo /usr/local/bin/wings`.
+RHEL, Rocky, Alma and some other distributions leave `/usr/local/bin` out of the path `sudo` uses. Use the full path, like `sudo /usr/local/bin/wings`.
 :::
 
 ::: details `Dependency failed for wings.service`, or `Cannot connect to the Docker daemon`, on RHEL, Rocky or Alma 10 {open}
-Docker needs their newest kernel, and the server still runs an older one. Reboot, and Docker starts.
+The server still runs an older kernel than Docker needs. Reboot it.
 :::
 
 ::: details `address already in use` on port `8080` or `2022` {open}

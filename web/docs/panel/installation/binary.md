@@ -20,7 +20,7 @@ Run `sudo -v` first so a password prompt doesn't swallow the rest of a pasted bl
 
 Skip this if you already have them. You can substitute Redis for Valkey, though Valkey is notably faster.
 
-On APT, first add the PostgreSQL repository following [this guide](https://wiki.postgresql.org/wiki/Apt). On RPM, first run the block for your system. RHEL, Rocky and Alma 8 also need EPEL for Valkey, and their built-in PostgreSQL module turned off. PostgreSQL's repository has nothing for Fedora on ARM, so use [Docker](./docker.md) there.
+On APT, first add the PostgreSQL repository following [this guide](https://wiki.postgresql.org/wiki/Apt). On RPM, first run the block for your system. The one for RHEL, Rocky and Alma 8 also adds EPEL for Valkey and turns off the built-in PostgreSQL module. PostgreSQL's repository has nothing for Fedora on ARM, so use [Docker](./docker.md) there.
 
 ::: code-group
 ```bash [Fedora (x86_64)]

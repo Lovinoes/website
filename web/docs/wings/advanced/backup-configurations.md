@@ -30,7 +30,7 @@ The four node-local disks (**Local**, **Ddup-Bak**, **Btrfs**, **ZFS**) need no 
 
 The four remote disks (**S3**, **Restic**, **Proxmox Backup Server** and **Kopia**) need credentials, which the Panel encrypts with its encryption key.
 
-**Restic**, **Ddup-Bak**, **Proxmox Backup Server** and **Kopia** deduplicate at the chunk level, so a backup only stores the chunks that changed since last time. Proxmox Backup Server stores each backup as a `pxar` archive in a PBS datastore; Kopia stores a snapshot in a Kopia repository, reached through a [Kopia repository server](https://kopia.io/docs/repository-server/). Kopia requires the `kopia` binary to be installed on the Wings node; PBS talks to the server over its HTTP API and needs no extra binary.
+**Restic**, **Ddup-Bak**, **Proxmox Backup Server** and **Kopia** deduplicate, so a backup only stores the chunks that changed since last time. Wings uploads each backup to Proxmox Backup Server as a `pxar` archive over its HTTP API, which needs no extra binary. Kopia needs the `kopia` binary on the Wings node and stores snapshots in a repository behind a [Kopia repository server](https://kopia.io/docs/repository-server/).
 
 **Ddup-Bak** is **experimental** and stores deduplicated backups locally without a repository password or a separate initialization step. Fresh Wings configurations use Zstd compression; existing configurations keep their selected format. Set [`system.backups.ddup_bak.compression_format`](../configuration.md#system-backups-ddup-bak-compression-format) to `none`, `deflate`, `gzip`, `brotli`, or `zstd`. See [ddup-bak on GitHub](https://github.com/0x7d8/ddup-bak) for details on the format.
 

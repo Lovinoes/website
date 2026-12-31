@@ -5,15 +5,14 @@ description: Where to report bugs, suggest features, fix the docs, translate the
 
 # Contributing
 
-Calagopus is developed on [GitHub](https://github.com/calagopus). Not sure where something belongs? Ask on [Discord](https://discord.gg/uSM8tvTxBV).
+Calagopus is developed on [GitHub](https://github.com/calagopus). If you're not sure where something belongs, ask on [Discord](https://discord.gg/uSM8tvTxBV).
 
 ::: warning Found a security vulnerability? Report it privately
 Please don't share it publicly until there's a fix.
 
-- **Email:** [security@calagopus.com](mailto:security@calagopus.com). If the details are sensitive, encrypt them with our [PGP key](https://github.com/calagopus/branding/blob/main/SECURITY-PGP.md).
-- **GitHub:** send a private report for the [Panel](https://github.com/calagopus/panel/security/advisories/new), [Wings](https://github.com/calagopus/wings/security/advisories/new) or the [DB Agent](https://github.com/calagopus/db-agent/security/advisories/new). For everything else, use email.
+Email [security@calagopus.com](mailto:security@calagopus.com) and tell us what the problem is and how to reproduce it. If the details are sensitive, encrypt them with our [PGP key](https://github.com/calagopus/branding/blob/main/SECURITY-PGP.md).
 
-Tell us what the problem is and how to reproduce it. See also [Reporting a vulnerability](./security.md#reporting-a-vulnerability).
+For the [Panel](https://github.com/calagopus/panel/security/advisories/new), [Wings](https://github.com/calagopus/wings/security/advisories/new) and the [DB Agent](https://github.com/calagopus/db-agent/security/advisories/new), you can also send a private report on GitHub. See [Reporting a vulnerability](./security.md#reporting-a-vulnerability) for more.
 :::
 
 ## Bugs and Ideas

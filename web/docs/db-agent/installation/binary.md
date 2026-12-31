@@ -92,7 +92,7 @@ rc-service db-agent status
 ```
 :::
 
-On Fedora, RHEL, Rocky or Alma, check `sudo firewall-cmd --state`. If it prints `running`, open `8090` for the Panel and the ports of the databases you use: `5432` PostgreSQL, `3306` MariaDB, `27017` MongoDB, `6379` Redis, `9000` ClickHouse. This opens `8090` and MariaDB. The second command keeps them open after a reboot:
+On Fedora, RHEL, Rocky or Alma, check `sudo firewall-cmd --state`. If it prints `running`, open `8090` for the Panel and the ports of the databases you use: `5432` PostgreSQL, `3306` MariaDB, `27017` MongoDB, `6379` Redis, `9000` ClickHouse. This example opens `8090` and `3306`. The second command keeps them open after a reboot:
 
 ```bash
 sudo firewall-cmd --add-port=8090/tcp --add-port=3306/tcp

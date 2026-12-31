@@ -39,7 +39,7 @@ services:
       - '0.0.0.0:3306:3306'
 ```
 
-Start the service. The `ports` entry already accepts connections from the panel and Wings nodes:
+Start the service. The `ports` entry already lets the panel and Wings nodes connect:
 
 ```bash
 sudo docker compose up -d
@@ -80,7 +80,7 @@ sudo mariadb -u root -p
 
 === RPM (RHEL / Fedora / Rocky / Alma)
 
-On RHEL, Rocky and Alma 8, first switch from MariaDB 10.3 to 10.11. The old one lacks the commands below:
+On RHEL, Rocky and Alma 8, the default MariaDB 10.3 is too old for this guide. Switch to 10.11 first:
 
 ```bash
 sudo dnf module enable -y mariadb:10.11
@@ -99,7 +99,7 @@ Run the interactive security script:
 sudo mariadb-secure-installation
 ```
 
-MariaDB already accepts connections from other machines here. If `sudo firewall-cmd --state` prints `running`, open port `3306`. The second command keeps it open after a reboot:
+On these systems, MariaDB already accepts connections from other machines. If `sudo firewall-cmd --state` prints `running`, open port `3306`. The second command keeps it open after a reboot:
 
 ```bash
 sudo firewall-cmd --add-port=3306/tcp
