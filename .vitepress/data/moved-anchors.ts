@@ -97,6 +97,12 @@ export const movedAnchors: Record<string, Record<string, string>> = {
     'add-the-repository-1': 'install-db-agent-1',
     'add-the-repository-2': 'install-db-agent-2',
   },
+  '/docs/panel/extensions': {
+    'getting-started': 'using-extensions',
+  },
+  '/docs/panel/extensions/concepts/file-storage': {
+    'the-three-operations-you-ll-actually-use': 'the-three-main-operations',
+  },
   '/docs/panel/installation/binary': {
     prerequisites: '_1-install-postgresql-and-valkey',
     'download-the-binary': '_2-download-the-binary',
@@ -157,6 +163,19 @@ export const movedAnchors: Record<string, Record<string, string>> = {
     'install-calagopus-panel-3': 'install-the-packages-3',
     'database-configuration-3': 'create-the-database-and-configuration-3',
     'configure-environment-variables-3': 'create-the-database-and-configuration-3',
+  },
+  '/docs/wings/advanced/backup-configurations': {
+    'supported-backup-drivers-faq': 'comparing-the-disks',
+    'which-backup-drivers-does-calagopus-support': 'backup-disks',
+    'which-drivers-store-backups-off-the-node': 'comparing-the-disks',
+    'which-drivers-deduplicate': 'comparing-the-disks',
+    'which-drivers-let-users-browse-a-backup-and-restore-individual-files': 'browsing-backups-from-the-client-ui',
+    'do-any-drivers-need-extra-software-or-setup-on-the-wings-node': 'comparing-the-disks',
+    'can-i-use-different-drivers-for-different-servers': 'assigning-a-backup-configuration',
+    'how-do-i-verify-a-new-configuration-works': 'testing-a-configuration',
+  },
+  '/docs/wings/configuration': {
+    'system-sftp-key-algorithm': 'system-sftp-key-algorithms',
   },
   '/docs/wings/installation/pkgmanager': {
     'add-the-repository': 'install-wings',
